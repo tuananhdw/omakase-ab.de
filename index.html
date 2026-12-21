@@ -51,6 +51,9 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 .hero{padding:26px 16px 52px;text-align:center;background:radial-gradient(900px 420px at 50% 0%,#24160a 0%,#0a0908 72%)}
 .hero .poster{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 38%;margin:0 auto 18px;border:1px solid var(--line);border-radius:4px;background:#0d0b09}
 @media(max-width:700px){.hero .poster{aspect-ratio:1/1}}
+.gpbox{max-width:640px;margin:0 auto 18px;text-align:center}
+.gpbox .btn{width:100%}
+.gpbox p{color:var(--muted);font-size:14px;margin:10px 0 0}
 .hero .loc{margin:0 0 22px;color:var(--muted);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -278,6 +281,10 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <span class="eyebrow">Wir freuen uns auf Sie</span>
     <h2 class="h2">Tisch reservieren</h2><div class="rule"></div>
+    <div class="gpbox" id="gpBox" hidden>
+      <a class="btn solid" id="gpBtn" target="_blank" rel="noopener">Online Tisch reservieren</a>
+      <p>Freie Tische und Uhrzeiten live sehen und direkt buchen. Oder senden Sie uns unten eine Anfrage.</p>
+    </div>
     <div class="formbox">
       <form id="resForm" novalidate>
         <div class="row2">
@@ -417,6 +424,7 @@ const CONFIG = {
   ORDER_EMAIL: 'omakase.ab@gmail.com', // E-Mail-Adresse des Restaurants für Bestellungen/Reservierungen (laut Impressum)
   FORM_ENDPOINT: '',      // optional: Formspree/Web3Forms-URL. Wenn gesetzt, wird die Bestellung direkt dorthin gesendet.
   WHATSAPP: '',           // optional: Nummer ohne + und Leerzeichen, z. B. '4960214585897'
+  GUESTPLAN_URL: '',      // Buchungslink von Guestplan (https://...). Leer = Button wird nicht angezeigt
   PHONE: '+4960214585897',
   PHONE_DISPLAY: '06021 4585897',
   MIN_ORDER_DELIVERY: 20, // Mindestbestellwert für Lieferung in € (0 = keiner)
@@ -984,6 +992,7 @@ document.addEventListener('click',e=>{
 
 /* ---------- Start ---------- */
 if(CONFIG.SILVESTER && Date.now()<Date.parse('2027-01-01T00:00:00+01:00')) $('#silvester').hidden=false; // Banner endet automatisch nach Silvester
+if(/^https:\/\//.test(CONFIG.GUESTPLAN_URL)){ $('#gpBtn').href=CONFIG.GUESTPLAN_URL; $('#gpBox').hidden=false; }
 renderMenu(); renderGallery(); watchChips(); updateStatus(); updateBadges(); initConsent();
 setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
