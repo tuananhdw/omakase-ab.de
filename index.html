@@ -162,6 +162,13 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 14px;background:rgba(8,7,6,.96);border-top:1px solid var(--gold)}
 .mbar button{width:100%;background:var(--red);color:#fff;border:0;padding:14px;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-radius:2px;display:flex;justify-content:space-between}
 @media(max-width:860px){.mbar.has{display:block}}
+
+/* cookie banner */
+#cc{position:fixed;left:12px;right:12px;bottom:12px;z-index:120;max-width:680px;margin:0 auto;background:#14110e;border:1px solid var(--gold);padding:18px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#cc h3{font-size:19px;color:var(--gold2);margin-bottom:6px}
+#cc p{margin:0 0 14px;font-size:14px;color:var(--text)}
+#cc .acts{display:flex;gap:10px;flex-wrap:wrap}
+#cc .btn{flex:1 1 170px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -282,9 +289,15 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 <footer>
   <div class="wrap">
     <p><b style="color:var(--gold2);letter-spacing:.2em;font-family:var(--serif)">OMAKASE</b> · Premium Steak &amp; Sushi · Am Floßhafen 20 · 63739 Aschaffenburg</p>
-    <p><a href="impressum-omakase.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><button id="legend3">Allergene</button></p>
+    <p><a href="impressum-omakase.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><button id="legend3">Allergene</button><button id="ccOpen">Cookie-Einstellungen</button></p>
   </div>
 </footer>
+
+<div id="cc" role="dialog" aria-modal="false" aria-labelledby="ccT" hidden>
+  <h3 id="ccT">Cookies &amp; Statistik</h3>
+  <p>Mit Ihrer Einwilligung nutzen wir Google Analytics, um statistisch auszuwerten, wie unsere Website genutzt wird, und sie zu verbessern. Ohne Ihre Zustimmung wird nichts an Google übertragen. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern. Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.</p>
+  <div class="acts"><button class="btn" type="button" id="ccNo">Nur notwendige</button><button class="btn" type="button" id="ccYes">Alle akzeptieren</button></div>
+</div>
 
 <div class="mbar" id="mbar"><button id="openCart2"><span>Warenkorb ansehen</span><span id="mbarTot">0,00 €</span></button></div>
 
@@ -358,13 +371,14 @@ const CONFIG = {
   WHATSAPP: '',           // optional: Nummer ohne + und Leerzeichen, z. B. '4960214585897'
   PHONE: '+4960214585897',
   PHONE_DISPLAY: '06021 4585897',
-  MIN_ORDER_DELIVERY: 20, // TODO: Mindestbestellwert für Lieferung in € (0 = keiner)
+  MIN_ORDER_DELIVERY: 20, // Mindestbestellwert für Lieferung in € (0 = keiner)
   DELIVERY_FEE: 0,        // TODO: Liefergebühr in €
   FREE_DELIVERY_FROM: 0,  // Lieferung gratis ab Betrag (0 = nie gratis, wenn Gebühr > 0)
   DELIVERY_PLZ: [],       // TODO: z. B. ['63739','63741','63743']. Leer = keine PLZ-Prüfung
   PREP_PICKUP: 25,        // Minuten Vorlaufzeit Abholung
   PREP_DELIVERY: 45,      // Minuten Vorlaufzeit Lieferung
-  SILVESTER: true         // Silvester-Banner anzeigen
+  SILVESTER: true,        // Silvester-Banner anzeigen
+  GA_ID: 'G-3XPHKGXM2S'   // Google Analytics 4. Wird erst NACH Einwilligung im Cookie-Banner geladen.
 };
 /* ======================================================== */
 
@@ -846,9 +860,35 @@ function watchChips(){
   secs.forEach(s=>io.observe(s));
 }
 
+/* ---------- Cookie-Einwilligung & Google Analytics ---------- */
+function getConsent(){ try{ return localStorage.getItem('omakase-consent'); }catch(e){ return null; } }
+function setConsent(v){ try{ localStorage.setItem('omakase-consent',v); }catch(e){} }
+function loadGA(){
+  if(!CONFIG.GA_ID || window.__gaLoaded) return; window.__gaLoaded=true;
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); };
+  gtag('js',new Date()); gtag('config',CONFIG.GA_ID,{anonymize_ip:true});
+  const sc=document.createElement('script'); sc.async=true; sc.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(CONFIG.GA_ID); document.head.appendChild(sc);
+}
+function clearGA(){
+  const host=location.hostname, parts=host.split('.');
+  const domains=['',host,'.'+host,parts.length>2?'.'+parts.slice(-2).join('.'):'.'+host];
+  document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>n==='_ga'||n.startsWith('_ga_')||n==='_gid'||n.startsWith('_gat')).forEach(n=>{
+    domains.forEach(d=>{ document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(d?'; domain='+d:''); });
+  });
+}
+function showCC(){ $('#cc').hidden=false; }
+function hideCC(){ $('#cc').hidden=true; }
+function initConsent(){
+  const c=getConsent();
+  if(c==='granted') loadGA(); else if(c!=='denied') showCC();
+  $('#ccYes').onclick=()=>{ setConsent('granted'); hideCC(); loadGA(); };
+  $('#ccNo').onclick=()=>{ const was=getConsent()==='granted'||window.__gaLoaded; setConsent('denied'); hideCC(); clearGA(); if(was) location.reload(); };
+  $('#ccOpen').onclick=showCC;
+}
+
 /* ---------- Start ---------- */
 if(CONFIG.SILVESTER) $('#silvester').hidden=false;
-renderMenu(); watchChips(); updateStatus(); updateBadges();
+renderMenu(); watchChips(); updateStatus(); updateBadges(); initConsent();
 setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
 </body>
