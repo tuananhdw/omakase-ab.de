@@ -64,6 +64,9 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 .sil h2{color:var(--gold2);font-size:clamp(20px,3.4vw,30px);letter-spacing:.12em;text-transform:uppercase}
 .sil p{margin:6px 0 14px;color:#f3dcc0}
 .sil .prices{font:600 26px/1.2 var(--serif);color:#fff;letter-spacing:.06em}
+.sil a.pic{display:block;max-width:1100px;margin:16px auto 6px}
+.sil a.pic img{display:block;width:100%;height:auto;border:1px solid var(--gold);border-radius:3px}
+.sil .hint{margin:0 0 14px;font-size:12px;color:#d9b98a;letter-spacing:.06em}
 
 section{padding:76px 0}
 .eyebrow{display:block;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.4em;color:var(--red2);text-transform:uppercase;margin-bottom:12px}
@@ -226,8 +229,12 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 
 <div class="sil" id="silvester" hidden>
   <h2>Silvester-Menü</h2>
-  <div class="prices">55 € &nbsp;·&nbsp; 70 €</div>
-  <p>Feiern Sie den Jahreswechsel bei OMAKASE. Details und Reservierung telefonisch.</p>
+  <p>3 Gänge nach Wahl · Menü 55 € oder 70 € pro Person · zur Begrüßung ein Glas Sekt</p>
+  <a class="pic" href="assets/silvester-menue-2200.jpg" target="_blank" rel="noopener" aria-label="Silvester-Menü in groß öffnen">
+    <img src="assets/silvester-menue-1100.jpg" srcset="assets/silvester-menue-1100.jpg 1100w, assets/silvester-menue-2200.jpg 2200w" sizes="(max-width:1100px) 100vw, 1100px" width="1100" height="367" loading="lazy" decoding="async" alt="Silvester-Menü bei OMAKASE: 3 Gänge nach Wahl. Menü 55 € oder 70 € pro Person, zur Begrüßung ein Glas Sekt. Vorspeisen, Hauptgänge und Desserts zur Auswahl.">
+  </a>
+  <p class="hint">Zum Vergrößern antippen</p>
+  <p>Reservierung telefonisch:</p>
   <a class="btn" href="tel:+4960214585897">☎ 06021 4585897</a>
 </div>
 
@@ -965,7 +972,7 @@ function initConsent(){
 }
 
 /* ---------- Start ---------- */
-if(CONFIG.SILVESTER) $('#silvester').hidden=false;
+if(CONFIG.SILVESTER && Date.now()<Date.parse('2027-01-01T00:00:00+01:00')) $('#silvester').hidden=false; // Banner endet automatisch nach Silvester
 renderMenu(); renderGallery(); watchChips(); updateStatus(); updateBadges(); initConsent();
 setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
