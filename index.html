@@ -372,9 +372,9 @@ const CONFIG = {
   PHONE: '+4960214585897',
   PHONE_DISPLAY: '06021 4585897',
   MIN_ORDER_DELIVERY: 20, // Mindestbestellwert für Lieferung in € (0 = keiner)
-  DELIVERY_FEE: 0,        // TODO: Liefergebühr in €
-  FREE_DELIVERY_FROM: 0,  // Lieferung gratis ab Betrag (0 = nie gratis, wenn Gebühr > 0)
-  DELIVERY_PLZ: [],       // TODO: z. B. ['63739','63741','63743']. Leer = keine PLZ-Prüfung
+  DELIVERY_FEE: 2,        // Liefergebühr in €
+  FREE_DELIVERY_FROM: 50, // Lieferung gratis ab diesem Warenwert in € (0 = nie gratis, wenn Gebühr > 0)
+  DELIVERY_PLZ: ['63739','63741','63743'], // Stadtgebiet Aschaffenburg. Leer = keine PLZ-Prüfung
   PREP_PICKUP: 25,        // Minuten Vorlaufzeit Abholung
   PREP_DELIVERY: 45,      // Minuten Vorlaufzeit Lieferung
   SILVESTER: true,        // Silvester-Banner anzeigen
