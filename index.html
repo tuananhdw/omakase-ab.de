@@ -49,7 +49,9 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 
 /* hero */
 .hero{padding:26px 16px 52px;text-align:center;background:radial-gradient(900px 420px at 50% 0%,#24160a 0%,#0a0908 72%)}
-.hero .poster{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:1670/941;margin:0 auto 26px;border:1px solid var(--line);border-radius:4px;background:#0d0b09}
+.hero .poster{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 38%;margin:0 auto 18px;border:1px solid var(--line);border-radius:4px;background:#0d0b09}
+@media(max-width:700px){.hero .poster{aspect-ratio:1/1}}
+.hero .loc{margin:0 0 22px;color:var(--muted);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--muted);background:rgba(0,0,0,.35)}
@@ -108,6 +110,24 @@ section{padding:76px 0}
 .dine small{color:var(--muted)}
 .note{color:var(--muted);font-size:13px;margin-top:24px;text-align:center}
 
+
+/* galerie */
+#galerie{background:#0d0b09}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.ggrid{grid-template-columns:repeat(2,1fr);gap:8px}}
+.gtile{all:unset;box-sizing:border-box;position:relative;display:block;cursor:pointer;aspect-ratio:4/5;overflow:hidden;background:#14110e;border:1px solid var(--line);border-radius:3px}
+.gtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.gtile:hover img{transform:scale(1.04)}
+.gtile:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.gtile .play{position:absolute;right:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(10,9,8,.72);border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:15px;padding-left:3px}
+#lb{width:min(94vw,540px);padding:12px;background:#0b0a08;overflow:hidden}
+#lbBody{display:flex;justify-content:center;align-items:center;background:#000;touch-action:pan-y}
+#lbBody img,#lbBody video{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.lbbar .cap{flex:1;font-size:13px;color:var(--muted);text-align:center;min-width:0}
+.lbbtn{all:unset;cursor:pointer;color:var(--gold2);border:1px solid var(--line);width:42px;height:42px;display:grid;place-items:center;font-size:22px;border-radius:2px;flex:0 0 auto}
+.lbbtn:hover,.lbbtn:focus-visible{border-color:var(--gold)}
+.lbtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--muted);font-size:13px}
 /* forms */
 .formbox{max-width:640px;margin:0 auto;background:var(--panel);border:1px solid var(--line);padding:26px 22px}
 label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
@@ -182,6 +202,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
     </a>
     <nav class="main" aria-label="Hauptnavigation">
       <a href="#ueber-uns">Über uns</a>
+      <a href="#galerie">Galerie</a>
       <a href="#speisekarte">Speisekarte</a>
       <a href="#reservierung">Reservieren</a>
       <a href="#kontakt">Kontakt</a>
@@ -194,7 +215,8 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 <main id="home">
 <div class="hero">
   <h1 class="sr">OMAKASE – Premium Steak &amp; Sushi, Aschaffenburg</h1>
-  <img class="poster" src="assets/omakase-hero.png" width="1670" height="941" alt="OMAKASE Premium Steak &amp; Sushi, Am Floßhafen 20, Aschaffenburg. Sushi, Sashimi und Premium Steak auf heißem Stein.">
+  <img class="poster" src="assets/omakase-aussenansicht.jpg" width="1125" height="1049" fetchpriority="high" alt="OMAKASE Premium Steak &amp; Sushi am Floßhafen in Aschaffenburg, abends beleuchtet mit roten Lampions">
+  <p class="loc">Am Floßhafen 20 · 63739 Aschaffenburg</p>
   <div class="cta">
     <a class="btn solid" href="#speisekarte">Jetzt bestellen</a>
     <a class="btn" href="#reservierung">Tisch reservieren</a>
@@ -219,6 +241,15 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
       <div class="card"><h3>Premium Steak auf heißem Stein</h3><p>Ihr Steak kommt auf dem heißen Stein direkt an den Tisch, so garen Sie es ganz nach Ihrem persönlichen Geschmack.</p></div>
       <div class="card"><h3>Ocean Seafood &amp; mehr</h3><p>Erlesene Meeresdelikatessen, Deluxe Tapas, Asia Curry &amp; Teriyaki sowie unsere 24-Stunden-Phở in der heißen Steinschüssel.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <span class="eyebrow">Echte Eindrücke aus unserer Küche</span>
+    <h2 class="h2">Galerie</h2><div class="rule"></div>
+    <p class="lead">Sushi, Steak auf heißem Stein, Phở und mehr: so sehen unsere Gerichte bei Ihnen am Tisch aus.</p>
+    <div class="ggrid" id="galGrid"></div>
   </div>
 </section>
 
@@ -349,6 +380,16 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 
   <div id="vDone" style="display:none;flex:1;overflow:auto;padding:18px"></div>
 </aside>
+
+<dialog id="lb" aria-label="Galerie">
+  <div class="lbtop"><span id="lbCount"></span><button class="lbbtn" id="lbClose" type="button" aria-label="Schließen">×</button></div>
+  <div id="lbBody"></div>
+  <div class="lbbar">
+    <button class="lbbtn" id="lbPrev" type="button" aria-label="Zurück">‹</button>
+    <div class="cap" id="lbCap"></div>
+    <button class="lbbtn" id="lbNext" type="button" aria-label="Weiter">›</button>
+  </div>
+</dialog>
 
 <dialog id="legendDlg">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--gold2)">Allergene &amp; Zusatzstoffe</h3><button class="x" id="legendX" aria-label="Schließen">×</button></div>
@@ -860,6 +901,43 @@ function watchChips(){
   secs.forEach(s=>io.observe(s));
 }
 
+/* ---------- Galerie ---------- */
+const GALLERY=[
+ {t:'img',src:'assets/galerie/foto-1.jpg',w:1242,h:1400,alt:'Gegrilltes Lachsfilet mit Süßkartoffel-Pommes, Gemüse und Salat'},
+ {t:'video',src:'assets/galerie/video-2.mp4',poster:'assets/galerie/video-2-poster.jpg',alt:'Sushi-Platte mit Lachs-Nigiri und Rolls auf Bambusmatte'},
+ {t:'img',src:'assets/galerie/foto-2.jpg',w:895,h:1260,alt:'Steak auf heißem Stein mit Süßkartoffel-Pommes und Gemüse'},
+ {t:'video',src:'assets/galerie/video-4.mp4',poster:'assets/galerie/video-4-poster.jpg',alt:'Frischer Salat mit Reispapierrollen und gegrillten Beilagen'},
+ {t:'video',src:'assets/galerie/video-1.mp4',poster:'assets/galerie/video-1-poster.jpg',alt:'Sushi-Platte mit Lachs-Nigiri und Maki'},
+ {t:'img',src:'assets/galerie/foto-3.jpg',w:994,h:1400,alt:'Steak, Süßkartoffel-Pommes und Gemüse, frisch serviert'},
+ {t:'video',src:'assets/galerie/video-5.mp4',poster:'assets/galerie/video-5-poster.jpg',alt:'Steak auf heißem Stein mit Gemüse, Knoblauchbrot und Phở in der Steinschüssel'},
+ {t:'video',src:'assets/galerie/video-3.mp4',poster:'assets/galerie/video-3-poster.jpg',alt:'Steak auf dem heißen Stein mit Knoblauchbrot und Gemüse'},
+ {t:'video',src:'assets/galerie/video-6.mp4',poster:'assets/galerie/video-6-poster.jpg',alt:'Sushi-Platte mit Nigiri, Rolls und Ingwer'}
+];
+const lb=$('#lb'), lbBody=$('#lbBody'); let lbI=0;
+function renderGallery(){
+  $('#galGrid').innerHTML=GALLERY.map((g,i)=>{
+    const vid=g.t==='video';
+    return `<button type="button" class="gtile" data-i="${i}" aria-label="${vid?'Video abspielen':'Foto vergrößern'}: ${esc(g.alt)}"><img src="${vid?g.poster:g.src}" alt="" loading="lazy" decoding="async" width="${vid?720:g.w}" height="${vid?1280:g.h}">${vid?'<span class="play" aria-hidden="true">▶</span>':''}</button>`;
+  }).join('');
+}
+function lbShow(i){
+  lbI=(i+GALLERY.length)%GALLERY.length; const g=GALLERY[lbI];
+  lbBody.innerHTML = g.t==='video'
+    ? `<video src="${g.src}" poster="${g.poster}" controls autoplay loop muted playsinline aria-label="${esc(g.alt)}"></video>`
+    : `<img src="${g.src}" alt="${esc(g.alt)}">`;
+  $('#lbCap').textContent=g.alt; $('#lbCount').textContent=(lbI+1)+' / '+GALLERY.length;
+}
+function lbOpen(i){ lbShow(i); if(!lb.open) lb.showModal(); }
+function lbCloseNow(){ lbBody.innerHTML=''; if(lb.open) lb.close(); }
+$('#galGrid').addEventListener('click',e=>{ const t=e.target.closest('.gtile'); if(t) lbOpen(+t.dataset.i); });
+$('#lbPrev').onclick=()=>lbShow(lbI-1); $('#lbNext').onclick=()=>lbShow(lbI+1); $('#lbClose').onclick=lbCloseNow;
+lb.addEventListener('close',()=>{ lbBody.innerHTML=''; });
+lb.addEventListener('click',e=>{ if(e.target===lb) lbCloseNow(); });
+document.addEventListener('keydown',e=>{ if(!lb.open) return; if(e.key==='ArrowLeft') lbShow(lbI-1); else if(e.key==='ArrowRight') lbShow(lbI+1); });
+let lbX=null;
+lbBody.addEventListener('touchstart',e=>{ lbX=e.changedTouches[0].clientX; },{passive:true});
+lbBody.addEventListener('touchend',e=>{ if(lbX===null) return; const dx=e.changedTouches[0].clientX-lbX; lbX=null; if(Math.abs(dx)>50) lbShow(lbI+(dx<0?1:-1)); },{passive:true});
+
 /* ---------- Cookie-Einwilligung & Google Analytics ---------- */
 function getConsent(){ try{ return localStorage.getItem('omakase-consent'); }catch(e){ return null; } }
 function setConsent(v){ try{ localStorage.setItem('omakase-consent',v); }catch(e){} }
@@ -888,7 +966,7 @@ function initConsent(){
 
 /* ---------- Start ---------- */
 if(CONFIG.SILVESTER) $('#silvester').hidden=false;
-renderMenu(); watchChips(); updateStatus(); updateBadges(); initConsent();
+renderMenu(); renderGallery(); watchChips(); updateStatus(); updateBadges(); initConsent();
 setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
 </body>
