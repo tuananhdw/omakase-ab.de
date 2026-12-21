@@ -1,232 +1,855 @@
 <!doctype html>
 <html lang="de">
 <head>
-  
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XPHKGXM2S"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3XPHKGXM2S');
-</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="OMAKASE Premium Steak & Sushi in Aschaffenburg. Sushi, Sashimi und Premium Steak.">
-<meta name="theme-color" content="#080808">
 <title>OMAKASE – Premium Steak & Sushi | Aschaffenburg</title>
+<meta name="description" content="OMAKASE Premium Steak & Sushi in Aschaffenburg. Sushi, Sashimi und Premium Steak auf heißem Stein. Jetzt online bestellen: Lieferung & Abholung.">
+<meta name="theme-color" content="#080808">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"OMAKASE – Premium Steak & Sushi","servesCuisine":["Sushi","Japanese","Steak"],"telephone":"+4960214585897","address":{"@type":"PostalAddress","streetAddress":"Am Floßhafen 20","postalCode":"63739","addressLocality":"Aschaffenburg","addressRegion":"Bayern","addressCountry":"DE"},"openingHours":["Mo,We,Th,Fr,Sa,Su 11:30-23:00"],"url":"https://omakase-ab.de"}
+</script>
 <style>
-:root{--gold:#d9ad50;--gold2:#f5d98b;--black:#080808;--panel:#111;--muted:#c9c1b1}
+:root{
+  --bg:#0a0908; --panel:#14110e; --panel2:#1b1713; --line:#2e261c;
+  --gold:#c9a24b; --gold2:#e8cb86; --red:#b3121c; --red2:#d3202b;
+  --text:#f0e8d8; --muted:#a99d88; --ok:#5fb37a;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--black);color:#fff;font-family:Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1180px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(5,5,5,.96);border-bottom:1px solid var(--gold)}
-.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:12px;min-width:220px}
-.brand img{width:68px;height:68px;object-fit:contain}
-.brand strong{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold2);font-size:27px}
-.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:3px}
-nav{display:flex;gap:26px;align-items:center;font-size:13px;letter-spacing:1.2px;text-transform:uppercase}
-nav a:hover{color:var(--gold2)}
-.phone{border:1px solid var(--gold);border-radius:30px;padding:12px 17px;color:var(--gold2);white-space:nowrap;font-weight:bold}
-.hero{min-height:620px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.48) 55%,rgba(0,0,0,.72)),url(assets/omakase-restaurant-evening.webp) center/cover no-repeat}
-.hero-inner{padding:90px 0;max-width:720px}
-.eyebrow{color:var(--gold2);letter-spacing:5px;text-transform:uppercase;font-size:13px}
-h1{font:clamp(48px,8vw,92px)/.98 Georgia,serif;letter-spacing:5px;margin:20px 0;color:#f5d98b;text-shadow:0 4px 18px #000}
-h1 span{display:block;font:italic 700 clamp(27px,4vw,48px)/1.2 Arial,sans-serif;letter-spacing:2px;color:#fff;margin-top:16px}
-.lead{font-size:19px;line-height:1.7;color:#eee;max-width:580px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-block;padding:15px 24px;background:var(--gold);color:#090909;font-weight:bold;letter-spacing:1px;text-align:center}
-.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
-section{padding:76px 0;border-bottom:1px solid #382b16}
-.section-title{text-align:center;margin:0 0 14px;color:var(--gold2);font:clamp(32px,5vw,48px) Georgia,serif}
-.sub{text-align:center;color:var(--muted);margin:0 auto 38px;max-width:650px;line-height:1.7}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.feature{background:linear-gradient(145deg,#17130c,#0d0d0d);border:1px solid #725522;padding:28px;text-align:center}
-.feature b{display:block;color:var(--gold2);font:25px Georgia,serif;margin-bottom:10px}
-.feature p{color:var(--muted);line-height:1.6;margin:0}
-.menu-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;background:linear-gradient(135deg,#17130c,#090909);border:1px solid var(--gold);padding:34px}
-.menu-panel h3{font:32px Georgia,serif;color:var(--gold2);margin:0 0 14px}
-.menu-panel p{color:#ddd;line-height:1.7}
-.menu-action{text-align:center}
-.menu-action .btn{min-width:230px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.gallery img{width:100%;height:220px;object-fit:cover;border:1px solid #80632b}
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.contact-card{background:#111;border:1px solid #5d471f;padding:25px}
-.contact-card h3{color:var(--gold2);font:23px Georgia,serif;margin:0 0 12px}
-.contact-card p{color:#ddd;line-height:1.7;margin:0}
-footer{padding:28px 0;text-align:center;color:#aaa;font-size:13px}
-footer strong{color:var(--gold2)}
-@media(max-width:850px){
- .nav{flex-wrap:wrap;padding:12px 0}
- .brand{min-width:0}
- .brand img{width:54px;height:54px}
- .brand strong{font-size:22px}
- nav{order:3;width:100%;justify-content:space-between;gap:10px;overflow:auto;font-size:11px}
- .phone{font-size:12px;padding:10px}
- .hero{min-height:570px;background-position:58% center}
- .hero-inner{padding:70px 0}
- .features,.contact-grid{grid-template-columns:1fr}
- .menu-panel{grid-template-columns:1fr;text-align:center}
- .gallery{grid-template-columns:1fr 1fr}
- .gallery img{height:160px}
-}
-@media(max-width:480px){
- .phone{width:100%;text-align:center}
- .gallery{grid-template-columns:1fr}
- .gallery img{height:210px}
- .hero{min-height:540px}
- .lead{font-size:16px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55;-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a{color:var(--gold2)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);background:transparent;color:var(--gold2);padding:12px 22px;border-radius:2px;font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#120d05}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.solid:hover{background:var(--red2);border-color:var(--red2);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 
-/* GOLD GLOW OMAKASE */
-.brand strong {
-  text-shadow:
-    0 0 6px rgba(217,173,80,0.65),
-    0 0 14px rgba(217,173,80,0.45),
-    0 0 26px rgba(217,173,80,0.25);
-}
- /* OMAKASE PREMIUM GOLD */
-.brand img {
-  width: 260px !important;
-  height: auto !important;
-  object-fit: contain;
- max-width: 100%;
-}
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(8,7,6,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold2);margin-right:auto}
+.brand img{height:54px;width:auto;display:block}
+.brand b{font:600 22px/1 var(--serif);letter-spacing:.22em}
+.brand small{display:block;font:500 9px/1 var(--sans);letter-spacing:.26em;color:var(--muted);margin-top:4px}
+nav.main{display:flex;gap:22px}
+nav.main a{color:var(--text);text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+nav.main a:hover{color:var(--gold2);opacity:1}
+.tel{color:var(--gold2);text-decoration:none;font-weight:600;white-space:nowrap;font-size:14px}
+.cartbtn{position:relative;background:var(--red);color:#fff;border:0;border-radius:2px;padding:11px 16px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.cartbtn .n{display:inline-block;min-width:20px;padding:2px 6px;margin-left:8px;background:#fff;color:var(--red);border-radius:10px;font-size:11px}
+@media(max-width:860px){nav.main{display:none}.tel span{display:none}.brand small{display:none}}
+@media(max-width:520px){.brand b,.brand small{display:none}}
 
-.brand strong {
-  font-size: 56px !important;
-  font-weight: 900 !important;
-  letter-spacing: 5px !important;
-  text-shadow: 0 0 8px rgba(217,173,80,.7),
-               0 0 18px rgba(217,173,80,.5);
-}
+/* hero */
+.hero{padding:26px 16px 52px;text-align:center;background:radial-gradient(900px 420px at 50% 0%,#24160a 0%,#0a0908 72%)}
+.hero .poster{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:1670/941;margin:0 auto 26px;border:1px solid var(--line);border-radius:4px;background:#0d0b09}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 14px;border:1px solid var(--line);border-radius:20px;font-size:13px;color:var(--muted);background:rgba(0,0,0,.35)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.status.open .dot{background:var(--ok)}
+.status.closed .dot{background:var(--red2)}
 
-.brand small {
-  font-size: 13px !important;
-  letter-spacing: 4px !important;
-}
+/* silvester */
+.sil{background:linear-gradient(90deg,#3a0b0f,#5a1118 50%,#3a0b0f);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-align:center;padding:22px 16px}
+.sil h2{color:var(--gold2);font-size:clamp(20px,3.4vw,30px);letter-spacing:.12em;text-transform:uppercase}
+.sil p{margin:6px 0 14px;color:#f3dcc0}
+.sil .prices{font:600 26px/1.2 var(--serif);color:#fff;letter-spacing:.06em}
 
+section{padding:76px 0}
+.eyebrow{display:block;text-align:center;font:600 11px/1 var(--sans);letter-spacing:.4em;color:var(--red2);text-transform:uppercase;margin-bottom:12px}
+.h2{text-align:center;font-size:clamp(28px,4.4vw,42px);color:var(--gold2);letter-spacing:.08em}
+.rule{width:90px;height:1px;background:var(--gold);margin:18px auto 34px;position:relative}
+.rule:after{content:"✿";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--bg);padding:0 8px;color:var(--red2);font-size:13px}
+.lead{max-width:720px;margin:0 auto 36px;text-align:center;color:var(--muted)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);padding:26px 22px;border-top:2px solid var(--gold)}
+.card h3{color:var(--gold2);font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* menu */
+#speisekarte{background:linear-gradient(180deg,var(--bg),#0e0c0a)}
+.chips{position:sticky;top:64px;z-index:40;background:rgba(8,7,6,.96);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.chips .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px}
+.chip{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--text);text-decoration:none;font-size:13px;background:var(--panel)}
+.chip.on{border-color:var(--gold);color:var(--gold2);background:#221a0f}
+.catsec{padding:46px 0 6px}
+.catsec h3{font-size:28px;color:var(--gold2);letter-spacing:.06em}
+.catsec .csub{color:var(--muted);font-size:14px;margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.item{background:var(--panel);border:1px solid var(--line);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.item .hd{display:flex;gap:10px;align-items:baseline}
+.item .no{flex:0 0 auto;min-width:34px;font:700 12px/1 var(--sans);color:#fff;background:var(--red);padding:5px 7px;border-radius:2px;text-align:center}
+.item h4{font-size:18px;color:var(--text);line-height:1.25}
+.item .d{margin:0;color:var(--muted);font-size:14px}
+.item .codes{font-size:12px;color:#8a7f6c}
+.item .codes button{all:unset;cursor:pointer;color:var(--gold);text-decoration:underline;margin-left:4px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#ffd9a0;border:1px solid #7a5a22;padding:2px 7px;border-radius:2px;margin-right:6px}
+.buy{margin-top:auto;padding-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.price{font:700 19px/1 var(--serif);color:var(--gold2)}
+.vsel{flex:1 1 150px;min-width:0;background:#0d0b09;color:var(--text);border:1px solid var(--line);padding:9px 8px;font-size:14px;border-radius:2px}
+.add{background:transparent;color:var(--gold2);border:1px solid var(--gold);padding:9px 14px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;border-radius:2px;cursor:pointer;white-space:nowrap}
+.add:hover:not([disabled]){background:var(--gold);color:#120d05}
+.add[disabled]{opacity:.45;cursor:not-allowed}
+.add.ok{background:var(--ok);border-color:var(--ok);color:#06150b}
+.dine{background:var(--panel);border:1px solid var(--line);padding:18px 20px;margin-bottom:14px}
+.dine h4{color:var(--gold2);font-size:19px;margin-bottom:8px}
+.dine ul{list-style:none;margin:0;padding:0}
+.dine li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.dine li:last-child{border-bottom:0}
+.dine li span:last-child{color:var(--gold2);white-space:nowrap;text-align:right}
+.dine small{color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin-top:24px;text-align:center}
+
+/* forms */
+.formbox{max-width:640px;margin:0 auto;background:var(--panel);border:1px solid var(--line);padding:26px 22px}
+label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+input,select,textarea{width:100%;background:#0d0b09;color:var(--text);border:1px solid var(--line);padding:12px;font:16px var(--sans);border-radius:2px}
+textarea{min-height:76px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;color:var(--text)}
+.check input{width:auto;margin-top:4px}
+.err{color:#ff8a8a;font-size:14px;margin-top:12px;min-height:1px}
+.okbox{border:1px solid var(--ok);background:#0f1d14;padding:16px;margin-top:16px;font-size:15px}
+.okbox pre{white-space:pre-wrap;word-break:break-word;background:#0a0a09;border:1px solid var(--line);padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;border:1px solid var(--line);padding:12px;text-align:center;cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--text);background:#0d0b09}
+.seg input{position:absolute;opacity:0;width:0;height:0}
+.seg input:checked+span{color:var(--gold2);font-weight:700}
+.seg label:has(input:checked){border-color:var(--gold);background:#221a0f}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.contact h3{font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.contact p{margin:0;color:var(--text)}
+.hours td{padding:3px 14px 3px 0;color:var(--text);font-size:15px}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;text-align:center;color:var(--muted);font-size:14px}
+footer a{margin:0 10px;color:var(--muted)}
+footer button{all:unset;cursor:pointer;color:var(--muted);text-decoration:underline;margin:0 10px}
+
+/* drawer */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.veil.on{opacity:1;pointer-events:auto}
+aside#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#100d0a;border-left:1px solid var(--gold);transform:translateX(102%);transition:transform .28s;z-index:90;display:flex;flex-direction:column}
+aside#drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:22px;color:var(--gold2)}
+.x{all:unset;cursor:pointer;font-size:30px;line-height:1;color:var(--text);padding:0 6px}
+.db{flex:1;overflow:auto;padding:14px 18px}
+.df{border-top:1px solid var(--line);padding:14px 18px;background:#0c0a08}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.line .nm{font-size:15px}
+.line .nm small{display:block;color:var(--muted)}
+.line .lp{color:var(--gold2);font-weight:700;text-align:right}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:18px;cursor:pointer;border-radius:2px}
+.sum{display:flex;justify-content:space-between;font-size:15px;padding:3px 0}
+.sum.t{font:700 20px/1.3 var(--serif);color:var(--gold2);padding-top:8px}
+.warn{background:#2a1a08;border:1px solid #7a5a22;color:#ffd9a0;padding:10px 12px;font-size:14px;margin:10px 0}
+.empty{text-align:center;color:var(--muted);padding:50px 10px}
+dialog{background:#13100c;color:var(--text);border:1px solid var(--gold);max-width:560px;width:calc(100% - 28px);max-height:85vh;overflow:auto;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h4{color:var(--gold2);margin:16px 0 6px;font-size:17px}
+dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 14px;background:rgba(8,7,6,.96);border-top:1px solid var(--gold)}
+.mbar button{width:100%;background:var(--red);color:#fff;border:0;padding:14px;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-radius:2px;display:flex;justify-content:space-between}
+@media(max-width:860px){.mbar.has{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#home"><img src="assets/7420090D-13EF-4D25-A6E9-30EF07147943.png" alt="OMAKASE Logo"></a>
-<nav aria-label="Hauptnavigation"><a href="#home">Home</a><a href="#ueber-uns">Über uns</a><a href="#speisekarte">Speisekarte</a><a href="#galerie">Galerie</a><a href="#kontakt">Kontakt</a></nav>
-<a class="phone" href="tel:+4960214585897">☎ +49 6021 4585897</a>
-</div></header>
-<main>
 
-<section style="padding:20px 0;background:#080808;">
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="OMAKASE Startseite">
+      <img src="assets/omakase-logo-gold.png" width="72" height="54" alt="" onerror="this.remove()">
+      <span><b>OMAKASE</b><small>PREMIUM STEAK &amp; SUSHI</small></span>
+    </a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#speisekarte">Speisekarte</a>
+      <a href="#reservierung">Reservieren</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="tel" href="tel:+4960214585897" aria-label="Anrufen">☎ <span>06021 4585897</span></a>
+    <button class="cartbtn" id="openCart" aria-label="Warenkorb öffnen">Warenkorb<span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<main id="home">
+<div class="hero">
+  <h1 class="sr">OMAKASE – Premium Steak &amp; Sushi, Aschaffenburg</h1>
+  <img class="poster" src="assets/omakase-hero.png" width="1670" height="941" alt="OMAKASE Premium Steak &amp; Sushi, Am Floßhafen 20, Aschaffenburg. Sushi, Sashimi und Premium Steak auf heißem Stein.">
+  <div class="cta">
+    <a class="btn solid" href="#speisekarte">Jetzt bestellen</a>
+    <a class="btn" href="#reservierung">Tisch reservieren</a>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusTxt">Öffnungszeiten werden geladen…</span></div>
+</div>
+
+<div class="sil" id="silvester" hidden>
+  <h2>Silvester-Menü</h2>
+  <div class="prices">55 € &nbsp;·&nbsp; 70 €</div>
+  <p>Feiern Sie den Jahreswechsel bei OMAKASE. Details und Reservierung telefonisch.</p>
+  <a class="btn" href="tel:+4960214585897">☎ 06021 4585897</a>
+</div>
+
+<section id="ueber-uns">
   <div class="wrap">
-    <img
-      src="assets/omakase_silvester_banner_korrigiert_4x.png"
-      alt="OMAKASE Silvester Menü 55 und 70 Euro"
-      style="display:block;width:100%;height:auto;border-radius:10px;"
-    >
+    <span class="eyebrow">Eine Harmonie aus Tradition und Leidenschaft</span>
+    <h2 class="h2">Über uns</h2><div class="rule"></div>
+    <p class="lead">Willkommen bei OMAKASE – Premium Steak &amp; Sushi. Bei uns trifft japanische Handwerkskunst auf moderne kulinarische Perfektion: frisches Sushi, feines Sashimi und zartes Premium-Steak, sorgfältig ausgewählt und mit Liebe serviert.</p>
+    <div class="cards3">
+      <div class="card"><h3>Frisches Sushi &amp; Sashimi</h3><p>Frische Zutaten, sorgfältige Zubereitung und Liebe zum Detail: von Nigiri und Maki über Inside-Out- und Crunchy Rolls bis zu unseren Homemade Specials.</p></div>
+      <div class="card"><h3>Premium Steak auf heißem Stein</h3><p>Ihr Steak kommt auf dem heißen Stein direkt an den Tisch, so garen Sie es ganz nach Ihrem persönlichen Geschmack.</p></div>
+      <div class="card"><h3>Ocean Seafood &amp; mehr</h3><p>Erlesene Meeresdelikatessen, Deluxe Tapas, Asia Curry &amp; Teriyaki sowie unsere 24-Stunden-Phở in der heißen Steinschüssel.</p></div>
+    </div>
   </div>
 </section>
-<section class="hero" id="home"><div class="wrap hero-inner">
 
+<section id="speisekarte">
+  <div class="wrap">
+    <span class="eyebrow">Online bestellen · Lieferung &amp; Abholung</span>
+    <h2 class="h2">Speisekarte</h2><div class="rule"></div>
+    <p class="lead">Wählen Sie Ihre Gerichte, legen Sie sie in den Warenkorb und bestellen Sie zur Lieferung oder zur Abholung. Alle Preise in Euro inkl. MwSt.</p>
+  </div>
+  <div class="chips" id="chips"><div class="wrap" id="chipsIn"></div></div>
+  <div class="wrap" id="menu"></div>
+  <div class="wrap">
+    <p class="note">Bei Fragen zu Allergenen wenden Sie sich bitte an unser Personal. Änderungen vorbehalten. Alle Speisen auch zum Mitnehmen.<br>
+    <a href="assets/Menu.pdf" target="_blank" rel="noopener">Speisekarte als PDF öffnen</a> · <button class="linkbtn" id="legend2" style="all:unset;cursor:pointer;color:var(--gold2);text-decoration:underline">Allergene &amp; Zusatzstoffe</button></p>
+  </div>
+</section>
 
+<section id="reservierung">
+  <div class="wrap">
+    <span class="eyebrow">Wir freuen uns auf Sie</span>
+    <h2 class="h2">Tisch reservieren</h2><div class="rule"></div>
+    <div class="formbox">
+      <form id="resForm" novalidate>
+        <div class="row2">
+          <div><label for="rDate">Datum</label><input type="date" id="rDate" required></div>
+          <div><label for="rTime">Uhrzeit</label><select id="rTime"></select></div>
+        </div>
+        <div class="row2">
+          <div><label for="rPers">Personen</label><select id="rPers"></select></div>
+          <div><label for="rName">Name</label><input id="rName" autocomplete="name" required></div>
+        </div>
+        <div class="row2">
+          <div><label for="rTel">Telefon</label><input id="rTel" type="tel" autocomplete="tel" required></div>
+          <div><label for="rMail">E-Mail (optional)</label><input id="rMail" type="email" autocomplete="email"></div>
+        </div>
+        <label for="rNote">Anmerkung (optional)</label><textarea id="rNote" placeholder="z. B. Anlass, Kinderstuhl, Allergien"></textarea>
+        <label class="check"><input type="checkbox" id="rConsent"> <span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. Meine Angaben dürfen zur Bearbeitung der Reservierung verwendet werden.</span></label>
+        <div class="err" id="rErr" role="alert"></div>
+        <p style="color:var(--muted);font-size:13px">Dies ist eine Anfrage. Die Reservierung ist erst nach unserer Bestätigung verbindlich. Dienstag ist Ruhetag.</p>
+        <button class="btn solid" type="submit" style="width:100%">Reservierung anfragen</button>
+      </form>
+      <div id="rDone"></div>
+    </div>
+  </div>
+</section>
 
-<div class="actions"><a class="btn" href="#speisekarte">SPEISEKARTE ANSEHEN</a><a class="btn outline" href="tel:+4960214585897">TISCH RESERVIEREN</a></div>
-</div></section>
-<section id="ueber-uns"><div class="wrap"><h2 class="section-title">Über uns</h2>
-<p class="sub">Willkommen bei OMAKASE – Premium Steak &amp; Sushi. Bei uns erwartet Sie eine besondere Verbindung aus japanischer Esskultur, frischem Sushi und hochwertigen Steak-Spezialitäten. Wir möchten Ihnen ein außergewöhnliches Genusserlebnis in stilvoller Atmosphäre bieten.</p>
-<p class="sub"><strong>Frisches Sushi &amp; feines Sashimi</strong><br>Entdecken Sie unsere vielfältigen Sushi-Kreationen und feines Sashimi. Frische Zutaten, sorgfältige Zubereitung und Liebe zum Detail stehen bei uns im Mittelpunkt.</p>
-<p class="sub"><strong>Premium Steak – direkt auf heißem Stein serviert</strong><br>Ein besonderes Highlight sind unsere ausgewählten Steak-Spezialitäten. Ihr Steak wird auf heißem Stein zubereitet und direkt auf dem heißen Stein an Ihren Tisch gebracht. So können Sie es nach Ihrem persönlichen Geschmack genießen.</p>
-<p class="sub"><strong>Genuss mit besonderem Ambiente</strong><br>Ob mit der Familie, mit Freunden, bei einem romantischen Dinner oder zu einem besonderen Anlass – wir möchten jeden Besuch zu einem schönen Erlebnis machen. Qualität, Frische, Geschmack und Gastfreundschaft stehen für uns im Mittelpunkt.</p>
-<p class="sub">Wir freuen uns darauf, Sie bei OMAKASE in Aschaffenburg begrüßen zu dürfen!</p>
-
-<div class="features"><article class="feature"><b>Sushi</b><p>Fein zubereitete Sushi-Kreationen.</p></article><article class="feature"><b>Sashimi</b><p>Puristischer Genuss mit frischen Zutaten.</p></article><article class="feature"><b>Premium Steak</b><p>Herzhafte Steak-Spezialitäten vom Grill.</p></article></div></div></section>
-<section id="speisekarte"><div class="wrap"><h2 class="section-title">Speisekarte</h2><p class="sub">Unsere aktuelle Speisekarte steht als PDF zum Öffnen bereit.</p>
-<div class="menu-panel"><div><h3>Unsere Auswahl entdecken</h3><p>Entdecken Sie unser Angebot an Sushi, Sashimi und Premium Steak. Öffnen Sie unsere aktuelle Speisekarte bequem als PDF.</p></div><div class="menu-action"><a class="btn" href="assets/Menu.pdf" target="_blank" rel="noopener">SPEISEKARTE ALS PDF ÖFFNEN</a></div></div></div></section>
-<section id="galerie"><div class="wrap"><h2 class="section-title">Galerie</h2><p class="sub">Ein kleiner Eindruck unserer Genusswelt.</p><div class="gallery">
-<img src="assets/omakase-hero.png" alt="OMAKASE Premium Steak und Sushi"><img src="assets/omakase-hero.png" alt="Sushi Auswahl"><img src="assets/omakase-hero.png" alt="Premium Steak">
-</div></div></section>
-<section id="kontakt"><div class="wrap"><h2 class="section-title">Kontakt &amp; Reservierung</h2><p class="sub">Wir freuen uns auf Ihre Anfrage und Ihren Besuch.</p><div class="contact-grid">
-<div class="contact-card"><h3>Telefon</h3><p><a href="tel:+4960214585897">+49 6021 4585897</a></p></div>
-<div class="contact-card">
-<h3>Adresse</h3>
-<p>
-<a href="https://www.google.com/maps/search/?api=1&query=Am+Flo%C3%9Fhafen+20%2C+63739+Aschaffenburg" target="_blank" rel="noopener">
-Am Floßhafen 20<br>
-63739 Aschaffenburg<br>
-Bayern, Deutschland<br>
-Google Maps – Route öffnen
-</a>
-</p>
-</div>
-<div class="contact-card"><h3>Öffnungszeiten</h3><p>
-Montag-Sonntag: 11:30-23:00 Uhr<br>
-Lieferung: bis 22:30 Uhr<br>
-Dienstag: Ruhetag<br>
-
-</p></div>
-</div></div></section>
+<section id="kontakt" style="background:#0e0c0a">
+  <div class="wrap">
+    <span class="eyebrow">Wir freuen uns auf Ihren Besuch</span>
+    <h2 class="h2">Kontakt</h2><div class="rule"></div>
+    <div class="contact">
+      <div class="card"><h3>Telefon</h3><p><a href="tel:+4960214585897" style="font-size:22px;text-decoration:none">06021 4585897</a></p></div>
+      <div class="card"><h3>Adresse</h3><p>OMAKASE – Premium Steak &amp; Sushi<br>Am Floßhafen 20<br>63739 Aschaffenburg<br><a href="https://www.google.com/maps/search/?api=1&query=Am+Flo%C3%9Fhafen+20%2C+63739+Aschaffenburg" target="_blank" rel="noopener">Route öffnen</a></p></div>
+      <div class="card"><h3>Öffnungszeiten</h3>
+        <table class="hours">
+          <tr><td>Mo, Mi – So</td><td>11:30 – 23:00 Uhr</td></tr>
+          <tr><td>Dienstag</td><td style="color:var(--red2)">Ruhetag</td></tr>
+          <tr><td>Lieferung</td><td>bis 22:30 Uhr</td></tr>
+          <tr><td>Mittagstisch</td><td>Mo, Mi – Fr · 12 – 15 Uhr</td></tr>
+        </table>
+        <p style="color:var(--muted);font-size:13px;margin-top:8px">Last Order 30 Minuten vor Schließzeit.</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap"><strong>OMAKASE – PREMIUM STEAK &amp; SUSHI</strong><br>Am Floßhafen 20 · 63739 Aschaffenburg · Bayern, Deutschland</div></footer>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--gold2);letter-spacing:.2em;font-family:var(--serif)">OMAKASE</b> · Premium Steak &amp; Sushi · Am Floßhafen 20 · 63739 Aschaffenburg</p>
+    <p><a href="impressum-omakase.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><button id="legend3">Allergene</button></p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><button id="openCart2"><span>Warenkorb ansehen</span><span id="mbarTot">0,00 €</span></button></div>
+
+<div class="veil" id="veil"></div>
+<aside id="drawer" aria-label="Warenkorb" aria-hidden="true">
+  <div class="dh"><h3 id="dTitle">Warenkorb</h3><button class="x" id="closeCart" aria-label="Schließen">×</button></div>
+
+  <div id="vCart" style="display:flex;flex-direction:column;flex:1;min-height:0">
+    <div class="db" id="cartBody"></div>
+    <div class="df" id="cartFoot"></div>
+  </div>
+
+  <div id="vCheckout" style="display:none;flex-direction:column;flex:1;min-height:0">
+    <form id="ordForm" novalidate style="display:flex;flex-direction:column;flex:1;min-height:0">
+      <div class="db">
+        <div class="seg" role="radiogroup" aria-label="Lieferart">
+          <label><input type="radio" name="mode" value="delivery" checked><span>Lieferung</span></label>
+          <label><input type="radio" name="mode" value="pickup"><span>Abholung</span></label>
+        </div>
+        <label for="oTime">Gewünschte Zeit (heute)</label><select id="oTime"></select>
+        <label for="oName">Name</label><input id="oName" autocomplete="name" required>
+        <div class="row2">
+          <div><label for="oTel">Telefon</label><input id="oTel" type="tel" autocomplete="tel" required></div>
+          <div><label for="oMail">E-Mail</label><input id="oMail" type="email" autocomplete="email" required></div>
+        </div>
+        <div id="addrBox">
+          <label for="oStreet">Straße &amp; Hausnummer</label><input id="oStreet" autocomplete="street-address">
+          <div class="row2">
+            <div><label for="oPlz">PLZ</label><input id="oPlz" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+            <div><label for="oCity">Ort</label><input id="oCity" value="Aschaffenburg" autocomplete="address-level2"></div>
+          </div>
+        </div>
+        <label for="oPay">Zahlung</label>
+        <select id="oPay"><option>Barzahlung bei Übergabe</option><option>EC-/Kartenzahlung bei Übergabe</option></select>
+        <label for="oNote">Anmerkung (z. B. Allergien, Klingel)</label><textarea id="oNote"></textarea>
+        <label class="check"><input type="checkbox" id="oConsent"> <span>Ich akzeptiere die <a href="agb.html" target="_blank">AGB</a> und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen.</span></label>
+        <div class="err" id="oErr" role="alert"></div>
+      </div>
+      <div class="df">
+        <div id="coSum"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="btn" id="backCart" style="flex:0 0 auto">Zurück</button>
+          <button type="submit" class="btn solid" style="flex:1" id="sendOrder">Bestellung absenden</button>
+        </div>
+        <p style="color:var(--muted);font-size:12px;margin:8px 0 0">Die Bestellung wird erst nach unserer Bestätigung verbindlich.</p>
+      </div>
+    </form>
+  </div>
+
+  <div id="vDone" style="display:none;flex:1;overflow:auto;padding:18px"></div>
+</aside>
+
+<dialog id="legendDlg">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="color:var(--gold2)">Allergene &amp; Zusatzstoffe</h3><button class="x" id="legendX" aria-label="Schließen">×</button></div>
+  <h4>Speisen (Sushi, Sashimi, Mittagstisch …)</h4>
+  <ul><li>1 Glutenhaltiges Getreide</li><li>2 Krebstiere</li><li>3 Eier</li><li>4 Fisch</li><li>5 Erdnüsse</li><li>6 Sojabohnen</li><li>8 Milch</li><li>9 Sellerie</li><li>10 Senf</li><li>A Sesam</li><li>B Weichtiere</li><li>H Schalenfrüchte</li><li>Weitere Allergene laut Karte: Lupinen, Schwefeldioxid und Sulfite</li></ul>
+  <h4>Vorspeisen (Zusatzstoffe)</h4>
+  <ul><li>1 mit Farbstoff</li><li>2 mit Konservierungsstoff</li><li>3 mit Antioxidationsmittel</li><li>4 mit Geschmacksverstärker</li><li>5 geschwefelt</li><li>6 mit Süßungsmittel(n)</li><li>7 gewachst</li><li>8 mit Phosphat</li><li>9 coffeinhaltig</li><li>10 chininhaltig</li><li>11 enthält eine Phenylalaninquelle</li><li>12 kann bei übermäßigem Verzehr abführend wirken</li></ul>
+  <h4>Softgetränke &amp; Säfte</h4>
+  <ul><li>1 mit Farbstoff</li><li>2 koffeinhaltig</li><li>3 mit Antioxidationsmittel</li><li>4 mit Geschmacksverstärker</li><li>5 mit Süßungsmittel(n)</li><li>6 enthält eine Phenylalaninquelle</li><li>7 chininhaltig</li><li>8 geschwefelt</li><li>9 Phosphat</li><li>10 taurinhaltig</li></ul>
+  <h4>Lemonade, Shakes &amp; Cocktails</h4>
+  <ul><li>1 mit Farbstoff</li><li>3 mit Antioxidationsmittel</li><li>7 chininhaltig</li><li>G Milch</li><li>L Schwefeldioxid und Sulfite</li></ul>
+  <p style="color:var(--muted);font-size:13px;margin-top:16px">Bitte informieren Sie unser Personal über eventuelle Allergien. Änderungen vorbehalten.</p>
+</dialog>
 
 <script>
-(function () {
-  const canvas = document.createElement("canvas");
-  canvas.id = "omakase-snow";
-  Object.assign(canvas.style, {
-    position: "fixed",
-    inset: "0",
-    width: "100%",
-    height: "100%",
-    pointerEvents: "none",
-    zIndex: "99999"
+/* ============ EINSTELLUNGEN – hier anpassen ============ */
+const CONFIG = {
+  ORDER_EMAIL: 'omakase.ab@gmail.com', // E-Mail-Adresse des Restaurants für Bestellungen/Reservierungen (laut Impressum)
+  FORM_ENDPOINT: '',      // optional: Formspree/Web3Forms-URL. Wenn gesetzt, wird die Bestellung direkt dorthin gesendet.
+  WHATSAPP: '',           // optional: Nummer ohne + und Leerzeichen, z. B. '4960214585897'
+  PHONE: '+4960214585897',
+  PHONE_DISPLAY: '06021 4585897',
+  MIN_ORDER_DELIVERY: 20, // TODO: Mindestbestellwert für Lieferung in € (0 = keiner)
+  DELIVERY_FEE: 0,        // TODO: Liefergebühr in €
+  FREE_DELIVERY_FROM: 0,  // Lieferung gratis ab Betrag (0 = nie gratis, wenn Gebühr > 0)
+  DELIVERY_PLZ: [],       // TODO: z. B. ['63739','63741','63743']. Leer = keine PLZ-Prüfung
+  PREP_PICKUP: 25,        // Minuten Vorlaufzeit Abholung
+  PREP_DELIVERY: 45,      // Minuten Vorlaufzeit Lieferung
+  SILVESTER: true         // Silvester-Banner anzeigen
+};
+/* ======================================================== */
+
+const EUR = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const fmt = n => EUR.format(n);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- Speisekarte (Daten) ---------- */
+const f=(no,n,d,p,c,x)=>Object.assign({no,n,d,p,c},x||{});
+const vv=(no,n,d,v,c,x)=>Object.assign({no,n,d,v,c},x||{});
+
+const MENU = [
+ {id:'mittag',s:'Mittagstisch',title:'Mittagstisch',sub:'Montag und Mittwoch – Freitag · 12:00 – 15:00 Uhr',legend:'f',lunch:true,items:[
+  f('M110','Mittagsmenü M110','8 Avocado Maki, 8 Kappa Maki, 8 Paprika Maki',10.9,'1'),
+  f('M120','Mittagsmenü M120','8 Lachs Maki, 8 Avocado Maki, 8 Tuna Maki',11.9,'1,4'),
+  f('M130','Mittagsmenü M130','8 Lachs Maki, 8 Alaska Inside-Out',11.9,'1,4,A,B'),
+  f('M140','Mittagsmenü M140','8 Tekka Maki, 8 Ebi Tempura Inside-Out',11.9,'1,2,4,6,10,H'),
+  f('M150','Mittagsmenü M150','8 Crunchy Salmon Mini, 8 Lachs Maki, 2 Lachs Nigiri',11.9,'1,3,4,6'),
+  f('M160','Mittagsmenü M160','6 Crunchy Salmon, 8 Lachs Maki',11.9,'1,3,4,6')
+ ]},
+ {id:'vorspeise',s:'Vorspeisen',title:'Vorspeisen',legend:'z',items:[
+  f('1','Edamame','Gedämpfte junge Sojabohnen mit Meersalz.',6.9,'1'),
+  f('2','Gyoza Royal Grill','5 Stück japanische Teigtaschen mit Hähnchen- und Gemüsefüllung, knusprig gebraten, mit Dip serviert.',7.9,'1,2,3,6'),
+  f('2A','Gyoza Royal Grill vegetarisch','5 Stück japanische Teigtaschen mit Gemüsefüllung, knusprig gebraten, mit Dip serviert.',6.9,'1,2,3,6'),
+  f('3','Sommer Tiger Rollen','Frische Reispapierrollen mit Garnelen, Salat, Gurken, Karotten, Kräutern und Reisnudeln, serviert mit Erdnuss- oder Hoisinsoße.',8.9,'2,3,5,6,11')
+ ]},
+ {id:'salat',s:'Salat',title:'Salat',items:[
+  f('4','Wakame','Marinierter Wakame-Algensalat mit Sesam.',5.9),
+  f('5','Salmon Lover Paris','Frischer Salat mit Lachs, Avocado, Cherrytomaten und hausgemachtem Dressing.',12.9),
+  f('6','Avocado Mix Salat','Frischer Salat mit Avocado, Gurken, Cherrytomaten, Karotten, Sesam und hausgemachtem Dressing.',7.9),
+  f('7','Babari Duck Salat','Frankreich-Ente. Frischer Salat mit Avocado, Gurken, Cherrytomaten, Karotten, Sesam und hausgemachtem Dressing.',13.9)
+ ]},
+ {id:'suppe',s:'Suppen',title:'Suppen',items:[
+  f('8','Miso Soup','Miso-Brühe mit Tofu, Wakame und Frühlingszwiebeln.',6.9),
+  f('9','Tomyam Gung','Scharf-saure Thai-Suppe mit Garnelen, Champignons, Zitronengras, Limettenblättern und Koriander.',8.9),
+  vv('','Phở 24h „Bát Đá“ – Vietnamese Premium Pho','Traditionelle vietnamesische Reisbandnudelsuppe, 24 Stunden aus Rinderknochen und Huhn schonend zubereitet. Mit Frühlingszwiebeln, frischen Kräutern, in einer heißen Steinschüssel. Dazu frische Kräuter, Limette, Chili und hausgemachte Spezialbeilagen.',
+    [['Gekochtes Rindfleisch, zartes Rindfleisch & Rinderbällchen',23.9],['Premium Omakase Beef Steak auf heißem Stein',33.9]])
+ ]},
+ {id:'tapas',s:'Deluxe Tapas',title:'Deluxe Tapas',items:[
+  f('10','Salmon Tataki – 6 Stk.','Leicht angebratener Lachs in feinen Scheiben, mit Ponzu-Sauce, Frühlingszwiebeln und Sesam.',13.9),
+  f('11','Maguro Tataki – 6 Stk.','Leicht angebratener Tuna in feinen Scheiben, mit Ponzu-Sauce, Frühlingszwiebeln und Sesam.',14.9),
+  f('12','Beef Carpaccio – 6 Stk.','Hauchdünn geschnittenes Rinderfilet mit Ponzu-Sauce, Sesam, Pfeffer.',13.9),
+  f('13','Lady Scallop – 3 Stk.','Gegrillte Scallop, Pfeffer, Frühlingszwiebeln, serviert mit Ponzu-Sauce.',9.9),
+  f('14','Mixed Carpaccio – 6 Stk.','Leicht angebratener Tuna und Salmon in feinen Scheiben, mit Ponzu-Sauce, Frühlingszwiebeln und Sesam.',13.5),
+  f('15','Salmon Tatar','Fein gewürfelter frischer Lachs mit Avocado, Gurke, Sesam, Mango, Wakame und Ponzu-Dressing.',9.9),
+  f('16','Maguro Tatar','Fein gewürfelter frischer Tuna mit Avocado, Gurke, Sesam, Mango, Wakame und Ponzu-Dressing.',11.9),
+  f('17','Ocean Ceviche','Lachs, Thunfisch, Octopus, Garnelen, Scallop, Chilischoten, rote Zwiebeln, Koriander und Limetten.',14.9),
+  f('18','Omakase Chef Signature','Signature-Menü aus 5 verschiedenen Tapas.',29.9)
+ ]},
+ {id:'curry',s:'Curry & Teriyaki',title:'Asia Curry & Teriyaki',sub:'Mit marktfrischem Gemüse, Spargel und Salat-Dressing „japanisch Yuzu“ auf Sesamreis.',items:(()=>{
+   const V=[['Tofu',14.9],['Hühnerfleisch paniert',16.9],['Gegrillte Barbarie-Entenbrust',21.9],['2× große Riesengarnelen',22.9],['Gegrilltes Lachsfilet',21.9]];
+   return [
+    vv('19','Premium Asian Kokos-Curry','Cremige Kokos-Curry-Soße mit marktfrischem Gemüse, Spargel und Salat-Dressing japanisch Yuzu auf Sesamreis.',V),
+    vv('20','Premium Japanisch Teriyaki Soße','Japanisch Deluxe Teriyaki-Soße mit marktfrischem Gemüse, Spargel und Salat-Dressing japanisch Yuzu auf Sesamreis.',V),
+    vv('21','Japanisch Omakase Eier Reis','Jasmin-Reis mit gelbem Ei gebraten, Saisongemüse & Special-Soße, Öl dazu.',V)
+   ];})()},
+ {id:'signature',s:'Signature',title:'Signature Ocean & Land Selection',sub:'Exklusive Hauptgänge für den anspruchsvollen Gaumen.',items:[
+  f('22','Ocean Feast Premium (Hotate & Ebi)','Gebratene Jakobsmuscheln und 2× große Riesengarnelen mit marktfrischem Saisongemüse, Chili, unserer Spezialsoße und Süßkartoffel.',26.9),
+  f('23','Tiger Deluxe Steingrill','3× große Riesengarnelen mit marktfrischem Saisongemüse, Chili und unserer Spezialsoße (scharf) und Süßkartoffel.',25.9),
+  f('24','Salmon Premium „Sake-Yaki“','Gegrilltes Lachsfilet, gegrillte Süßkartoffel und Spargel, Saisongemüse mit unserer Deluxe-Sauce.',23.9),
+  f('25','Steingrill Tuna Steak „Premium Tataki“','Kurz gegrilltes Thunfischsteak (Premium-Qualität), serviert mit Spargel, Saisongemüse, gegrillter Süßkartoffel und feiner Deluxe-Sauce.',27.9)
+ ]},
+ {id:'steak',s:'Steak',title:'Steak – Premium Grill am Stein',sub:'Sorgfältig ausgewählte Steaks, perfekt gegrillt für den puren Geschmack.',items:[
+  f('','Rinder Filet ARG · 250 g','Saisongemüse / Brot Grill / 3× spezial Soße',35.9),
+  f('','Rib Eye Steak Premium · 250 g','Saisongemüse / Süßkartoffel / 3× spezial Soße',36.9),
+  vv('','Oma Rumpsteak ARG','Saisongemüse / Brot Grill / 3× spezial Soße',[['200 g',30.9],['250 g',32.9]]),
+  f('','Omakase Filet for Two · 500 g','Saisongemüse / Brot Grill / 3× spezial Soße',65.9)
+ ]},
+ {id:'family',s:'Family Menu',title:'Omakase Premium Family Menu',sub:'Premium-Steak und Ocean, live am heißen Stein – für Familie und gutes Dinner.',items:[
+  f('1','Beefsteak Tomahawk Premium 1 kg','Special Steak Nr. 1, live am Stein gegrillt, für 3–4 Personen. Saisongemüse / Süßkartoffel, 3× spezial Soße, 3× Brot Grill.',109.9,'',{pre:'1 Tag Vorbestellung'}),
+  f('2','Best Ocean – Best Friends','Special 200 g Lachs, 200 g Tuna Steak, Octopus, Pan Scallop, 3× große Garnelen, live am Stein gegrillt, für 3–4 Personen. Saisongemüse / Süßkartoffel, 3× spezial Soße, 3× Brot Grill.',95.9)
+ ]},
+ {id:'menus',s:'Sushi-Menüs',title:'Sushi-Menüs',legend:'f',items:[
+  f('V1','Veggie Menü 1','8 Avocado Maki, 8 Kappa Maki, 8 Paprika Maki',15.5,'1,3,6'),
+  f('V2','Veggie Menü 2','8 Kappa Maki, 8 Veggie Inside-Out, 2 Avocado Nigiri',18.5,'1,3,6'),
+  f('GG','Green Garden (für 2 Pers.)','10 Crunchy Veggie, 8 Green Buddha, 8 Avocado Maki, 8 Kappa Maki, 2 Avocado Nigiri, Seetangsalat',42,'1,3,6'),
+  f('M4','Sushi Menü 4','8 Lachs Maki, 8 Thunfisch Maki, 8 Avocado Maki',17.5,'1,4'),
+  f('M5','Sushi Menü 5','8 Lachs Maki, 8 Avocado Maki, 4 Lachs Nigiri',20.5,'1,4'),
+  f('M6','Sushi Menü 6','8 Gurke Maki, 8 Thunfisch Maki, 8 California Inside-Out',20.5,'1,2,3,4,A,B'),
+  f('M7','Sushi Menü 7','8 Lachs Maki, 8 Alaska Inside-Out, 2 Lachs Nigiri',22.5,'1,4,A,B'),
+  f('M8','Sushi Menü 8','8 Crispy Tiger Roll, 2 Lachs Nigiri, 2 Thunfisch Nigiri',26,'1,2,3,4,6,A'),
+  f('M9','Sushi Menü 9','10 Crunchy Salmon, 2 Lachs Nigiri, 8 Kappa Maki',26,'1,3,4,6,A,B'),
+  f('S2','Special Two (2 Pers.)','10 Crunchy Salmon, 8 Red Dragon Roll, 2 Lachs Nigiri, 2 Thunfisch Nigiri, 8 Avocado Maki, Seetangsalat',47,'1,2,3,4,6,10,A'),
+  f('HF','Happy Family (3 Pers.)','10 Crunchy Salmon, 8 Lachs Maki, 8 Gurke Maki, 8 Inside Out Alaska, 8 Red Dragon Roll, 3 Lachs Nigiri, 3 Thunfisch Nigiri, Seetangsalat, 3 Sashimi',65,'1,2,3,4,6,10,A,H'),
+  f('PT','Party Time (4 Pers.)','10 Crunchy Salmon, 10 Crunchy Tekka, 8 Lachs Maki, 8 Thunfisch Maki, 8 Gurke Maki, 8 California Inside-Out, 8 Ebi Tempura Inside-Out, 8 Crispy Tiger Roll, 4 Lachs Nigiri, 4 Thunfisch Nigiri, 4 Sashimi, Seetangsalat',95,'1,2,3,4,6,10,A,B,H')
+ ]},
+ {id:'nigiri',s:'Nigiri',title:'Nigiri',sub:'Jeweils 2 Stück · Der Reis wird in kleine Happen geformt und mit Fisch oder Gemüse ummantelt.',legend:'f',items:[
+  f('N1','Aburi Maguro','Flambierter Thunfisch',6,'4,6'),
+  f('N2','Aburi Sake','Flambierter Lachs',6,'4,6'),
+  f('N3','Anago','Salzwasseraal gegrillt',6.5,'4'),
+  f('N4','Kani','Surimi',5.5,'1,2,3,8,A'),
+  f('N5','Sake','Lachs',5.5,'4'),
+  f('N6','Ebi','Garnelen',5.5,'2'),
+  f('N7','Maguro','Thunfisch',5.5,'4'),
+  f('N8','Tamago','Japanisches Omelett',5,'3,6'),
+  f('N9','Avocado','Avocado',4.5)
+ ]},
+ {id:'maki',s:'Maki',title:'Maki',sub:'Jeweils 8 Stück · Reis und Fisch oder Gemüse, mit der Bambusmatte in ein Nori-Blatt gerollt.',legend:'f',items:[
+  f('M11','Avocado','Avocado',4.5,'1'),
+  f('M12','Kappa','Gurke',4.5,'1'),
+  f('M13','Mango','Mango',4.5,'1'),
+  f('M14','Paprika','Paprika',4.5,'1'),
+  f('M15','Tamago','Omelett',5,'1,3,6'),
+  f('M21','Sake Avo','Lachs, Avocado',5.5,'1,4'),
+  f('M22','Sake','Lachs',5.5,'1,4'),
+  f('M23','Ebi','Gekochte Garnelen',5.5,'1,2'),
+  f('M24','Tekka','Thunfisch',6,'1,4'),
+  f('M25','Anago','Salzwasseraal',6,'1,4'),
+  f('M26','Fry Ebi','Tempura-Garnelen',6,'1,2'),
+  f('M27','Tori','Hähnchen',5.5,'1'),
+  f('M28','Tuna','Gekochter Thunfisch',5.5,'1,4,8'),
+  f('M29','Kani','Surimi',5.5,'1,2,3,8,A')
+ ]},
+ {id:'inside',s:'Inside-Out',title:'Inside-Out Roll',sub:'Jeweils 8 Stück · Der Sushi-Reis befindet sich außen, die Füllung mit dem Nori-Blatt innen.',legend:'f',items:[
+  f('1031','Alaska','In: Frischer Lachs, Avocado · Out: Sesam, Tobiko',11.5,'4,A,B'),
+  f('1032','California','In: Surimi, Avocado · Out: Tobiko, Sesam',11.5,'1,2,3,8,A,B'),
+  f('1033','Maguro','In: Thunfisch, Avocado · Out: Tobiko, Sesam',12,'4,A,B'),
+  f('1034','Anago','In: Salzwasseraal, Gurke · Out: Sesam, Unagisoße',12,'4,10,A,H'),
+  f('1035','Tori','In: Hähnchen, Gurke, Frischkäse · Out: Sesam, Teriyakisoße',11.5,'1,6,10,A,B,H'),
+  f('1036','Tuna','In: Gekochter Thunfisch, Gurke · Out: Sesam',11.5,'4,10,B'),
+  f('1037','Ebi Tempura','In: gebackene Garnelen, Avocado, Frischkäse · Out: Sesam, Spezialsoße',11.5,'1,2,6,10,H'),
+  f('1038','Veggie','In: Avocado, Gurke, Mango, Frischkäse · Out: Sesam',10.5,'6,10')
+ ]},
+ {id:'crunchy',s:'Crunchy Rolls',title:'Crunchy Rolls',sub:'Jeweils 10 Stück · Große panierte Sushirolle mit Spezialsoße.',legend:'f',items:[
+  f('T61','Crunchy Veggie','Avocado, Gurke, Paprika, Mango',15.9,'1,10'),
+  f('T62','Crunchy Tekka','Thunfisch, Avocado und Frischkäse',16.9,'1,3,4,6,10'),
+  f('T63','Crunchy Salmon','Lachs, Avocado und Frischkäse',15.9,'1,3,4,6,10'),
+  f('T64','Crunchy Tori','Hähnchen, Avocado, Gurke und Frischkäse',15.9,'1,3,6,10'),
+  f('T65','Mix Crunchy','Lachs, Thunfisch, Avocado und Frischkäse',16.9,'1,3,4,6'),
+  f('T66','Crunchy Ebi','Garnelen, Avocado, Frischkäse',15.9,'1,2,3,6')
+ ]},
+ {id:'mini',s:'Mini Crunchy',title:'Mini Crunchy Roll',sub:'Jeweils 8 Stück · Kleine panierte Sushirolle mit Spezialsoße.',legend:'f',items:[
+  f('T71','Tempura Sake','Mit Lachs',8.5,'1,3,4,6,10'),
+  f('T72','Tempura Tekka','Gekochter Thunfisch',8.5,'1,3,4,6,10'),
+  f('T73','Tempura Ebi','Mit Garnelen',8.5,'1,2,3,6,10'),
+  f('T74','Tempura Avo','Avocado',7.9,'1,3,6,10')
+ ]},
+ {id:'home',s:'Homemade Rolls',title:'Special Homemade Rolls',sub:'Jeweils 8 Stück · mit Spezialsoße.',legend:'f',items:[
+  f('H41','Crispy Tiger','In: gebackene Garnelen, Mango, Avocado · Out: flambierter Lachs, Spezialsoße',16.5,'1,2,3,4,6,A'),
+  f('H42','Red Dragon','In: Surimi, Mango, Avocado · Out: ummantelt mit frischem Lachs, Teriyakisoße',15.5,'1,2,3,4,8,H'),
+  f('H43','Dark Samurai','In: Fry Ebi, Mango, Avocado · Out: Anago, Teriyakisoße',18.5,'1,2,3,8'),
+  f('H44','Sake Fancy','In: Lachs, Mango, Avocado · Out: mit flambiertem Lachs',16.5,'1,2,3,4'),
+  f('H45','Blazing Tuna','In: Surimi, Mango, Avocado · Out: mit flambiertem Thunfisch, Spezialsoße',17,'1,3,4,6,A'),
+  f('H46','Green Buddha','In: Gurken, Mango, Paprika · Out: ummantelt mit Avocado',14.5),
+  f('H47','Futo Maki (8 Stk.)','Die große Variante der Makirolle. In: Lachs, Thunfisch, Mango, Avocado, Gurke, Frischkäse und Tobiko',16.5,'4,6,A,B'),
+  f('H48','Omakase Special','In: gebratene Garnelen, Tamago · Out: flambierte Avocado, Spezialsoße',16.9,'1,2,3,4,6,A')
+ ]},
+ {id:'sashimi',s:'Sashimi',title:'Sashimi',sub:'Geschnittene Filetstücke von rohem Fisch oder Meeresfrüchten.',legend:'f',items:[
+  f('S51','Sashimi Tuna','Thunfisch',22.9,'1,4,10,B'),
+  f('S52','Aburi Tuna','Flambierter Thunfisch mit Spezialsoße',23.5,'1,3,4,6,10,A,B'),
+  f('S53','Sashimi Salmon','Frischer Lachs',22,'4,10,A,B'),
+  f('S54','Aburi Salmon','Flambierter Lachs mit Spezialsoße',22.5,'1,3,4,6,10,B'),
+  f('S55','Best Ocean','Lachs, Thunfisch, Jakobsmuschel, Garnelen',27.5,'2,4,10,B')
+ ]},
+ {id:'kids',s:'Kids',title:'Kid – Omakase Menu',sub:'Für unsere kleinen Gäste. Mit Liebe zubereitet, gesund & lecker.',items:[
+  f('KID 1','Omakase Eier Reis mit Chicken','',11.9),
+  f('KID 2','Omakase Süßkartoffel mit Chicken','',10.9),
+  f('KID 3','Omakase Saisongemüse mit Lachs','',12.9)
+ ]},
+ {id:'extra',s:'Extras',title:'Extra Omakase',items:[
+  f('','Brot','',2), f('','Süßkartoffel','',6), f('','Eier Reis','',6),
+  f('','Sauce nach Wahl','',2), f('','Ingwer','',1), f('','Wasabi','',1)
+ ]},
+ {id:'dessert',s:'Dessert',title:'Dessert',items:[
+  f('','Mochi Eis','Verschiedene Sorten',5),
+  f('','Gebackene Banane Omakase Art','',6),
+  f('','Pana Cotta Kokosmilch Omakase Art','',6),
+  f('','Gebackene Klebreisbällchen','Mit Sesam, 3 Stück',6)
+ ]},
+ {id:'drinks',s:'Getränke',title:'Getränke',sub:'Zum Mitbestellen. Weitere Getränke (Bier, Wein, Cocktails …) servieren wir im Restaurant.',items:[].concat(
+  [['Cola','0,3 l',4.8,'1,2,9,10'],['Cola Zero','0,3 l',4.8,'1,2,9,10'],['Fanta','0,3 l',4.8,'1,2,9,10'],['Sprite','0,3 l',4.8,'1,2,9,10'],['Mezza-Mix','0,3 l',4.8,'1,2,9,10'],['Ginger Ale','0,2 l',3.5,'1,2,9,10'],['Wasser still / Sprudel','0,2 l',3.5,'2,9,10,A'],['Stillwasser','0,75 l',6.9,'2,9,10'],['Mineralwasser','0,75 l',6.9,'2,9,10']]
+    .map(x=>f('',x[0]+' · '+x[1],'',x[2],x[3],{legend:'d'})),
+  ['Apfel','Banane','Maracuja','Kirsche','Johannisbeere','Kiba'].map(s=>vv('','Saft / Nektar: '+s,'Auch als Schorle erhältlich.',[['0,2 l',3.9],['0,4 l',4.9]])),
+  [['Blue Light','Blue Tea aus Japan mit Apfel, Limetten, Holunder-Sirup',7.9],['Old Padami','Ananas, Maracuja, Orange, Limetten, Zucker, Holunder',8.2],['Wild Kirsche','Ananas, Maracuja, Orange, Limetten, Zucker, Kirsche',8.2],['Oma Cuja','Frische Maracuja, Zucker, Limetten, Holunder',8.2],['Sour Lover','Frischer Apfel, Apfelsaft, Zucker, Limetten, stilles Wasser',7.9],['Plum Ume','Getrocknete Aprikosen, zerdrückte Aprikosen mit Zucker, stilles Wasser, Minze',7.9],['Ume Kinkan','Kumquat-Sirup, Soda, Zucker, Honig, Zitronensaft, frische Kumquat',7.9],['Oma Raichi','Lychee-Sirup, Soda, Zucker, Zitronensaft, frische Lychee',7.9],['Mango Lassi','Frische Mango, Mango-Sirup, Mangofrüchte, Kokos, Milch, Zucker',7.9]]
+    .map(x=>f('','Lemonade: '+x[0]+' · 0,4 l',x[1],x[2],'1,3',{legend:'l'}))
+ )}
+];
+const DINE = [
+ {t:'Cocktails & Longdrinks',rows:[['Aperol Spritz','8,90 €','Aperol, Prosecco, Soda'],['Hugo','8,90 €','Holunder, Prosecco, Limetten, Soda'],['Mojito','8,90 €','Rum, Zucker, Limetten, Soda, 7up, Minze'],['Gin Tonic','8,90 €','Gin, Tonic, Limette'],['Roses Flower','9,90 €','Lillet Wein, Thomas Henry Wild Berry, Blueberry, Minze'],['Japanische Old Fashion','14,90 €','Nikka Whisky, Lemon Bitter, trockene Limetten, Zucker'],['Whisky Sour','14,90 €','Whisky, Zucker, Limettensirup, Orange Bitter, Eiweiß'],['Wild Kitchen','12,90 €','Bombay Sapphire Gin, Lemongrass, Chambord, Mango & Orgeat, Apfelsaft, Zitrone'],['Soft Lychee Martini','12,90 €','Vodka, Dolin Blanc, Midori, Lemon, Lychee'],['Star Martini','12,90 €','Vanille-Sirup, Vodka, Zucker, Limetten, Maracuja']]},
+ {t:'Bier & asiatisches Bier',rows:[['Hefeweizen vom Fass 0,5 l','5,50 €'],['Cola Weizen 0,5 l','5,50 €'],['Russ 0,5 l','5,50 €'],['Alkoholfreies Hefeweizen 0,5 l','5,50 €'],['Helles vom Fass 0,5 l','5,50 €'],['Becks Lemon 0,33 l','4,50 €'],['Alk Pils 0,33 l','4,50 €'],['Kirin 0,33 l','4,50 €'],['Saigon 0,33 l','4,50 €'],['Singha 0,33 l','4,50 €'],['Asahi 0,33 l','4,50 €']]},
+ {t:'Kaffee & Tee',rows:[['Espresso','2,90 €'],['Kaffee','3,90 €'],['Cappuccino','3,90 €'],['Heiße Zitrone','3,90 €'],['Ingwer-Minz Teekanne','3,90 €'],['Jasmin Teekanne','6,50 €'],['Grün Teekanne','6,50 €']]},
+ {t:'Weinkarte',rows:[['Bubble Duck · Weingut Egert (Aperitif)','0,1 l 5,50 · 0,75 l 22,00 €'],['Grauburgunder trocken · Weingut Wildner','0,2 l 7,00 · 0,75 l 29,00 €'],['Riesling „Joker“ · Jakob Jung, Rheingau','0,2 l 7,90 · 0,75 l 29,00 €'],['Blanc de Blanc trocken · Schwane, Franken','0,2 l 7,40 · 0,75 l 26,90 €'],['V-Sweet fruchtig · Weingut Seebrich, Rheinhessen','0,2 l 7,40 · 0,75 l 26,90 €'],['Sauvignon Blanc · Cloudy Bay, Neuseeland','0,75 l 49,00 €'],['Weißweinschorle','0,2 l 6,50 €'],['Côtes de Gascogne Rosé · Horgelus','0,2 l 7,00 · 0,75 l 26,90 €'],['Cal Y Canto Tinto (Tempranillo, Merlot, Syrah)','0,2 l 6,50 · 0,75 l 23,00 €'],['Primitivo Puglia','0,2 l 7,90 · 0,75 l 29,00 €'],['Allendorf Rheingau Riesling extra dry (Sekt)','0,1 l 6,50 · 0,75 l 26,90 €'],['Champagne Perrier Jouët Rosé brut','0,75 l 99,00 €'],['Guilia & Francesco Frizzante','0,1 l 6,50 · 0,75 l 23,00 €'],['Sake Wein','0,2 l 8,00 €']]},
+ {t:'Schnaps',rows:[['Ramazzotti 2 cl','4,00 €'],['Jägermeister 2 cl','4,00 €'],['Obstler / Williamsbirne / Haselnuss 2 cl','4,00 €'],['Lua Moi (vietnamesische Spezialität) 2 cl','4,00 €'],['Whisky Cola 4 cl','6,50 €']]}
+];
+
+/* ---------- Index ---------- */
+const INDEX = {};
+MENU.forEach(c=>c.items.forEach((it,i)=>{ it.id=c.id+'-'+i; it.cat=c; INDEX[it.id]=it; }));
+
+/* ---------- Zeit (Europe/Berlin) ---------- */
+function berlin(){
+  const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const o={}; parts.forEach(p=>o[p.type]=p.value);
+  const map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return {dow:map[o.weekday], min:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)};
+}
+const OPEN=11*60+30, CLOSE=23*60, LAST=22*60+30;
+const hhmm = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function isOpen(){ const n=berlin(); return n.dow!==2 && n.min>=OPEN && n.min<CLOSE; }
+function lunchOK(){ const n=berlin(); return [1,3,4,5].includes(n.dow) && n.min>=720 && n.min<900; }
+
+function updateStatus(){
+  const n=berlin(), el=$('#status'), t=$('#statusTxt');
+  el.classList.remove('open','closed');
+  if(n.dow===2){ el.classList.add('closed'); t.textContent='Heute Ruhetag (Dienstag)'; return; }
+  if(n.min>=OPEN && n.min<CLOSE){ el.classList.add('open'); t.textContent='Jetzt geöffnet · bis 23:00 Uhr'; }
+  else if(n.min<OPEN){ el.classList.add('closed'); t.textContent='Geschlossen · öffnet heute um 11:30 Uhr'; }
+  else { el.classList.add('closed'); t.textContent = n.dow===1 ? 'Geschlossen · morgen Ruhetag' : 'Geschlossen · öffnet morgen um 11:30 Uhr'; }
+}
+
+/* ---------- Menü rendern ---------- */
+function codesHTML(it){
+  if(!it.c) return '';
+  const lab = it.legend==='z'||it.cat.legend==='z' ? 'Zusatzstoffe' : 'Kennzeichnung';
+  return `<div class="codes">${lab}: ${esc(it.c.replace(/,/g,', '))} <button type="button" class="lg">Legende</button></div>`;
+}
+function itemHTML(it){
+  const buy = it.v
+    ? `<select class="vsel" aria-label="Variante wählen">${it.v.map((x,i)=>`<option value="${i}">${esc(x[0])} – ${fmt(x[1])}</option>`).join('')}</select>`
+    : `<span class="price">${fmt(it.p)}</span>`;
+  return `<article class="item" data-id="${it.id}">
+    <div class="hd">${it.no?`<span class="no">${esc(it.no)}</span>`:''}<h4>${esc(it.n)}</h4></div>
+    ${it.pre?`<div><span class="badge">${esc(it.pre)}</span></div>`:''}
+    ${it.d?`<p class="d">${esc(it.d)}</p>`:''}
+    ${codesHTML(it)}
+    <div class="buy">${buy}<button class="add" ${it.cat.lunch?'data-lunch="1"':''}>In den Warenkorb</button></div>
+  </article>`;
+}
+function renderMenu(){
+  const chips=[];
+  let html='';
+  MENU.forEach(c=>{
+    chips.push(`<a class="chip" href="#cat-${c.id}" data-c="${c.id}">${esc(c.s)}</a>`);
+    html+=`<div class="catsec" id="cat-${c.id}"><h3>${esc(c.title)}</h3>${c.sub?`<div class="csub">${esc(c.sub)}</div>`:'<div class="csub"></div>'}<div class="grid">${c.items.map(itemHTML).join('')}</div></div>`;
   });
-  document.body.appendChild(canvas);
+  chips.push(`<a class="chip" href="#cat-dine" data-c="dine">Im Restaurant</a>`);
+  html+=`<div class="catsec" id="cat-dine"><h3>Nur im Restaurant</h3><div class="csub">Bier, Wein, Cocktails, Kaffee & Schnaps servieren wir bei uns im Haus.</div>${DINE.map(g=>`<div class="dine"><h4>${esc(g.t)}</h4><ul>${g.rows.map(r=>`<li><span>${esc(r[0])}${r[2]?`<br><small>${esc(r[2])}</small>`:''}</span><span>${esc(r[1])}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+  $('#chipsIn').innerHTML=chips.join('');
+  $('#menu').innerHTML=html;
+  refreshAvail();
+}
+function refreshAvail(){
+  const ok=lunchOK();
+  $$('.add[data-lunch]').forEach(b=>{ b.disabled=!ok; b.textContent= ok?'In den Warenkorb':'Nur Mo, Mi–Fr 12–15 Uhr'; });
+}
 
-  const ctx = canvas.getContext("2d");
-  let w, h, flakes = [];
+/* ---------- Warenkorb ---------- */
+let cart = {};  // key "id|vi" -> qty
+try{ cart = JSON.parse(localStorage.getItem('omakase-cart')||'{}') || {}; }catch(e){ cart={}; }
+function saveCart(){ try{ localStorage.setItem('omakase-cart',JSON.stringify(cart)); }catch(e){} }
+function lineInfo(key){
+  const [id,vi]=key.split('|'); const it=INDEX[id]; if(!it) return null;
+  const v = it.v ? it.v[+vi] : null; if(it.v && !v) return null;
+  return {it, name: it.n + (v?' – '+v[0]:''), price: v?v[1]:it.p, no: it.no};
+}
+function cleanCart(){ Object.keys(cart).forEach(k=>{ if(!lineInfo(k)||!(cart[k]>0)) delete cart[k]; }); }
+function subtotal(){ cleanCart(); return Object.keys(cart).reduce((s,k)=>s+lineInfo(k).price*cart[k],0); }
+function count(){ cleanCart(); return Object.keys(cart).reduce((s,k)=>s+cart[k],0); }
+function fee(mode,sub){
+  if(mode!=='delivery') return 0;
+  if(CONFIG.FREE_DELIVERY_FROM && sub>=CONFIG.FREE_DELIVERY_FROM) return 0;
+  return CONFIG.DELIVERY_FEE||0;
+}
+function updateBadges(){
+  const n=count(), t=subtotal();
+  $('#cartN').textContent=n; $('#mbarTot').textContent=fmt(t);
+  $('#mbar').classList.toggle('has',n>0);
+}
+function add(key){ cart[key]=(cart[key]||0)+1; saveCart(); updateBadges(); if(drawerOn()) renderCart(); }
 
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    flakes = Array.from({length: 65}, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2.5 + 1,
-      s: Math.random() * 1.2 + 0.4
-    }));
+function renderCart(){
+  cleanCart();
+  const keys=Object.keys(cart);
+  const body=$('#cartBody'), foot=$('#cartFoot');
+  if(!keys.length){
+    body.innerHTML='<div class="empty">Ihr Warenkorb ist leer.<br>Wählen Sie Ihre Lieblingsgerichte aus der Speisekarte.</div>';
+    foot.innerHTML='<button class="btn" style="width:100%" id="toMenu">Zur Speisekarte</button>';
+    $('#toMenu').onclick=()=>{ closeDrawer(); location.hash='#speisekarte'; };
+    return;
   }
+  body.innerHTML=keys.map(k=>{
+    const L=lineInfo(k);
+    return `<div class="line" data-k="${k}"><div class="nm">${L.no?esc(L.no)+' · ':''}${esc(L.name)}</div><div class="lp">${fmt(L.price*cart[k])}</div>
+      <div class="qty"><button data-d="-1" aria-label="Weniger">−</button><span>${cart[k]}</span><button data-d="1" aria-label="Mehr">+</button></div><div></div></div>`;
+  }).join('');
+  const sub=subtotal();
+  const lunchBad = keys.some(k=>lineInfo(k).it.cat.lunch) && !lunchOK();
+  const pre = keys.some(k=>lineInfo(k).it.pre);
+  foot.innerHTML=
+    (lunchBad?'<div class="warn">Der Mittagstisch ist nur Mo und Mi–Fr von 12:00 bis 15:00 Uhr bestellbar. Bitte entfernen Sie diese Artikel.</div>':'')+
+    (pre?'<div class="warn">Ihre Bestellung enthält einen Artikel mit Vorbestellung (1 Tag im Voraus). Wir melden uns zur Abstimmung bei Ihnen.</div>':'')+
+    `<div class="sum t"><span>Zwischensumme</span><span>${fmt(sub)}</span></div>
+     <button class="btn solid" style="width:100%;margin-top:10px" id="toCheckout" ${lunchBad?'disabled':''}>Zur Kasse</button>`;
+  $('#toCheckout').onclick=()=>showView('checkout');
+}
 
-  function snow() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
-    ctx.beginPath();
+const drawer=$('#drawer'), veil=$('#veil');
+const drawerOn=()=>drawer.classList.contains('on');
+function openDrawer(){ drawer.classList.add('on'); veil.classList.add('on'); drawer.setAttribute('aria-hidden','false'); showView('cart'); document.body.style.overflow='hidden'; }
+function closeDrawer(){ drawer.classList.remove('on'); veil.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+function showView(v){
+  $('#vCart').style.display = v==='cart'?'flex':'none';
+  $('#vCheckout').style.display = v==='checkout'?'flex':'none';
+  $('#vDone').style.display = v==='done'?'block':'none';
+  $('#dTitle').textContent = v==='cart'?'Warenkorb':v==='checkout'?'Kasse':'Danke!';
+  if(v==='cart') renderCart();
+  if(v==='checkout') prepCheckout();
+}
 
-    flakes.forEach(f => {
-      ctx.moveTo(f.x, f.y);
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      f.y += f.s;
-      f.x += Math.sin(f.y / 30) * 0.5;
+/* ---------- Kasse ---------- */
+const getMode=()=>$('input[name=mode]:checked').value;
+function slots(mode){
+  const n=berlin(); if(n.dow===2) return {list:[],asap:false};
+  const prep = mode==='delivery'?CONFIG.PREP_DELIVERY:CONFIG.PREP_PICKUP;
+  let start = Math.max(n.min+prep, 720);
+  start = Math.ceil(start/15)*15;
+  const list=[]; for(let m=start;m<=LAST;m+=15) list.push(m);
+  const asap = n.min>=OPEN && n.min+prep<=LAST;
+  return {list,asap,prep};
+}
+function prepCheckout(){
+  const mode=getMode();
+  $('#addrBox').style.display = mode==='delivery'?'block':'none';
+  const s=slots(mode), sel=$('#oTime');
+  let opts='';
+  if(s.asap) opts+=`<option value="asap">So schnell wie möglich (ca. ${s.prep} Min.)</option>`;
+  opts+=s.list.map(m=>`<option value="${hhmm(m)}">${hhmm(m)} Uhr</option>`).join('');
+  sel.innerHTML=opts||'<option value="">Heute keine Bestellung mehr möglich</option>';
+  const n=berlin();
+  let msg='';
+  if(n.dow===2) msg='Heute ist Dienstag (Ruhetag). Online-Bestellungen sind heute nicht möglich.';
+  else if(!opts) msg='Für heute sind keine Bestellungen mehr möglich. Bitte versuchen Sie es morgen wieder.';
+  $('#oErr').textContent=msg;
+  $('#sendOrder').disabled=!!msg;
+  const sub=subtotal(), fe=fee(mode,sub);
+  $('#coSum').innerHTML=`<div class="sum"><span>Zwischensumme</span><span>${fmt(sub)}</span></div>`+
+    (mode==='delivery'?`<div class="sum"><span>Lieferung</span><span>${fe?fmt(fe):'kostenlos'}</span></div>`:'')+
+    `<div class="sum t"><span>Gesamt</span><span>${fmt(sub+fe)}</span></div>`+
+    (mode==='delivery'&&CONFIG.MIN_ORDER_DELIVERY?`<div style="color:var(--muted);font-size:12px">Mindestbestellwert Lieferung: ${fmt(CONFIG.MIN_ORDER_DELIVERY)}</div>`:'');
+}
 
-      if (f.y > h) {
-        f.y = -5;
-        f.x = Math.random() * w;
-      }
-    });
+function orderText(d){
+  const lines=Object.keys(cart).map(k=>{const L=lineInfo(k);return `${cart[k]}x ${L.no?L.no+' ':''}${L.name} – ${fmt(L.price*cart[k])}`;});
+  const sub=subtotal(), fe=fee(d.mode,sub);
+  const today=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',dateStyle:'full'}).format(new Date());
+  return [
+    'NEUE BESTELLUNG – OMAKASE', '',
+    `Art: ${d.mode==='delivery'?'LIEFERUNG':'ABHOLUNG'}`,
+    `Wunschzeit: ${d.time==='asap'?'so schnell wie möglich':d.time+' Uhr'} (${today})`, '',
+    `Name: ${d.name}`, `Telefon: ${d.tel}`, `E-Mail: ${d.mail}`,
+    d.mode==='delivery'?`Adresse: ${d.street}, ${d.plz} ${d.city}`:'',
+    '', 'Positionen:', ...lines, '',
+    `Zwischensumme: ${fmt(sub)}`,
+    d.mode==='delivery'?`Lieferung: ${fe?fmt(fe):'kostenlos'}`:'',
+    `GESAMT: ${fmt(sub+fe)}`,
+    `Zahlung: ${d.pay}`,
+    d.note?`Anmerkung: ${d.note}`:''
+  ].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+}
 
-    ctx.fill();
-    requestAnimationFrame(snow);
+async function deliver(subject,text,fields){
+  if(CONFIG.FORM_ENDPOINT){
+    try{
+      const r=await fetch(CONFIG.FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({subject,message:text},fields||{}))});
+      if(r.ok) return 'sent';
+    }catch(e){}
   }
+  if(CONFIG.ORDER_EMAIL){
+    location.href='mailto:'+CONFIG.ORDER_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+    return 'mailto';
+  }
+  return 'manual';
+}
+function resultHTML(status,text,what){
+  const waLink = CONFIG.WHATSAPP?`<a class="btn" style="margin:6px 6px 0 0" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}">Per WhatsApp senden</a>`:'';
+  const head = status==='sent'
+    ? `<b>${what} ist bei uns eingegangen.</b><br>Wir bestätigen Ihre Anfrage in Kürze telefonisch oder per E-Mail.`
+    : status==='mailto'
+    ? `<b>Fast geschafft:</b> Ihr E-Mail-Programm wurde geöffnet. Bitte senden Sie die vorbereitete E-Mail ab. Erst dann erreicht uns Ihre Anfrage.`
+    : `<b>Bitte schließen Sie Ihre Anfrage ab:</b> Rufen Sie uns kurz an oder senden Sie den Text unten per WhatsApp/E-Mail.`;
+  return `<div class="okbox">${head}<pre id="resTxt">${esc(text)}</pre>
+    <button class="btn" type="button" id="copyTxt" style="margin:6px 6px 0 0">Text kopieren</button>${waLink}
+    <a class="btn" style="margin-top:6px" href="tel:${CONFIG.PHONE}">☎ ${CONFIG.PHONE_DISPLAY}</a></div>`;
+}
+function bindCopy(root){
+  const b=$('#copyTxt',root); if(!b) return;
+  b.onclick=async()=>{ try{ await navigator.clipboard.writeText($('#resTxt',root).textContent); b.textContent='Kopiert ✓'; }catch(e){ b.textContent='Bitte manuell markieren'; } };
+}
 
-  window.addEventListener("resize", resize);
-  resize();
-  snow();
+$('#ordForm').addEventListener('change',e=>{ if(e.target.name==='mode') prepCheckout(); });
+$('#backCart').onclick=()=>showView('cart');
+$('#ordForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=$('#oErr'); err.textContent='';
+  const d={mode:getMode(),time:$('#oTime').value,name:$('#oName').value.trim(),tel:$('#oTel').value.trim(),mail:$('#oMail').value.trim(),
+    street:$('#oStreet').value.trim(),plz:$('#oPlz').value.trim(),city:$('#oCity').value.trim(),pay:$('#oPay').value,note:$('#oNote').value.trim()};
+  const sub=subtotal();
+  if(!count()) return err.textContent='Ihr Warenkorb ist leer.';
+  if(!d.time) return err.textContent='Bitte wählen Sie eine Uhrzeit.';
+  if(!d.name) return err.textContent='Bitte geben Sie Ihren Namen an.';
+  if(d.tel.replace(/\D/g,'').length<6) return err.textContent='Bitte geben Sie eine gültige Telefonnummer an.';
+  if(!/^\S+@\S+\.\S+$/.test(d.mail)) return err.textContent='Bitte geben Sie eine gültige E-Mail-Adresse an.';
+  if(d.mode==='delivery'){
+    if(!d.street||!/^\d{5}$/.test(d.plz)||!d.city) return err.textContent='Bitte geben Sie Straße, PLZ und Ort für die Lieferung an.';
+    if(CONFIG.DELIVERY_PLZ.length && !CONFIG.DELIVERY_PLZ.includes(d.plz)) return err.textContent='Leider liefern wir nicht in diese Postleitzahl. Bitte wählen Sie Abholung oder rufen Sie uns an.';
+    if(CONFIG.MIN_ORDER_DELIVERY && sub<CONFIG.MIN_ORDER_DELIVERY) return err.textContent=`Der Mindestbestellwert für Lieferung beträgt ${fmt(CONFIG.MIN_ORDER_DELIVERY)}.`;
+  }
+  if(Object.keys(cart).some(k=>lineInfo(k).it.cat.lunch) && !lunchOK()) return err.textContent='Der Mittagstisch ist gerade nicht bestellbar. Bitte entfernen Sie diese Artikel.';
+  if(!$('#oConsent').checked) return err.textContent='Bitte bestätigen Sie AGB und Datenschutzerklärung.';
+  const text=orderText(d);
+  const btn=$('#sendOrder'); btn.disabled=true; btn.textContent='Wird gesendet…';
+  const status=await deliver('Neue Bestellung – '+(d.mode==='delivery'?'Lieferung':'Abholung')+' – '+d.name,text,{name:d.name,email:d.mail,phone:d.tel});
+  btn.disabled=false; btn.textContent='Bestellung absenden';
+  const done=$('#vDone');
+  done.innerHTML=resultHTML(status,text,'Ihre Bestellung')+
+    `<button class="btn" style="width:100%;margin-top:14px" id="newOrd">Neue Bestellung</button>`;
+  bindCopy(done);
+  $('#newOrd').onclick=()=>{ cart={}; saveCart(); updateBadges(); closeDrawer(); };
+  if(status==='sent'){ cart={}; saveCart(); updateBadges(); }
+  showView('done');
+});
+
+/* ---------- Reservierung ---------- */
+(function initRes(){
+  const d=$('#rDate'); const t=new Date(); const iso=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(t);
+  d.min=iso; d.value=iso;
+  let o=''; for(let m=11*60+30;m<=21*60+30;m+=30) o+=`<option>${hhmm(m)}</option>`; $('#rTime').innerHTML=o; $('#rTime').value='18:30';
+  let p=''; for(let i=1;i<=12;i++) p+=`<option value="${i}">${i} ${i===1?'Person':'Personen'}</option>`; p+='<option value="13+">mehr als 12 (bitte anrufen)</option>'; $('#rPers').innerHTML=p; $('#rPers').value='2';
 })();
+$('#resForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const err=$('#rErr'); err.textContent='';
+  const d={date:$('#rDate').value,time:$('#rTime').value,pers:$('#rPers').value,name:$('#rName').value.trim(),tel:$('#rTel').value.trim(),mail:$('#rMail').value.trim(),note:$('#rNote').value.trim()};
+  if(!d.date) return err.textContent='Bitte wählen Sie ein Datum.';
+  const dt=new Date(d.date+'T12:00:00');
+  if(dt.getDay()===2) return err.textContent='Dienstag ist unser Ruhetag. Bitte wählen Sie einen anderen Tag.';
+  if(!d.name) return err.textContent='Bitte geben Sie Ihren Namen an.';
+  if(d.tel.replace(/\D/g,'').length<6) return err.textContent='Bitte geben Sie eine gültige Telefonnummer an.';
+  if(d.mail && !/^\S+@\S+\.\S+$/.test(d.mail)) return err.textContent='Die E-Mail-Adresse ist ungültig.';
+  if(d.pers==='13+') return err.textContent='Für größere Gruppen rufen Sie uns bitte an: '+CONFIG.PHONE_DISPLAY;
+  if(!$('#rConsent').checked) return err.textContent='Bitte bestätigen Sie die Datenschutzerklärung.';
+  const nice=new Intl.DateTimeFormat('de-DE',{dateStyle:'full'}).format(dt);
+  const text=['RESERVIERUNGSANFRAGE – OMAKASE','',`Datum: ${nice}`,`Uhrzeit: ${d.time} Uhr`,`Personen: ${d.pers}`,`Name: ${d.name}`,`Telefon: ${d.tel}`,d.mail?`E-Mail: ${d.mail}`:'',d.note?`Anmerkung: ${d.note}`:''].filter(Boolean).join('\n');
+  const status=await deliver('Reservierungsanfrage – '+d.name+' – '+d.pers+' Pers.',text,{name:d.name,email:d.mail,phone:d.tel});
+  const box=$('#rDone'); box.innerHTML=resultHTML(status,text,'Ihre Reservierungsanfrage'); bindCopy(box);
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ---------- Events ---------- */
+$('#menu').addEventListener('click',e=>{
+  const lg=e.target.closest('.lg'); if(lg){ $('#legendDlg').showModal(); return; }
+  const b=e.target.closest('.add'); if(!b||b.disabled) return;
+  const card=b.closest('.item'); const sel=$('.vsel',card);
+  add(card.dataset.id+'|'+(sel?sel.value:0));
+  const old=b.textContent; b.classList.add('ok'); b.textContent='Hinzugefügt ✓';
+  setTimeout(()=>{ b.classList.remove('ok'); refreshAvail(); if(!b.dataset.lunch) b.textContent='In den Warenkorb'; },900);
+});
+$('#cartBody').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-d]'); if(!b) return;
+  const k=b.closest('.line').dataset.k; cart[k]=(cart[k]||0)+(+b.dataset.d);
+  if(cart[k]<=0) delete cart[k]; saveCart(); updateBadges(); renderCart();
+});
+$('#openCart').onclick=openDrawer; $('#openCart2').onclick=openDrawer;
+$('#closeCart').onclick=closeDrawer; veil.onclick=closeDrawer;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&drawerOn()) closeDrawer(); });
+['legend2','legend3'].forEach(id=>$('#'+id).onclick=()=>$('#legendDlg').showModal());
+$('#legendX').onclick=()=>$('#legendDlg').close();
+$('#legendDlg').addEventListener('click',e=>{ if(e.target.id==='legendDlg') e.target.close(); });
+
+/* Kategorie-Chips: aktive Markierung */
+function watchChips(){
+  const secs=$$('.catsec'); const chips=$$('.chip');
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ const id=en.target.id.replace('cat-',''); chips.forEach(c=>c.classList.toggle('on',c.dataset.c===id)); const on=$('.chip.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'}); } });
+  },{rootMargin:'-140px 0px -65% 0px'});
+  secs.forEach(s=>io.observe(s));
+}
+
+/* ---------- Start ---------- */
+if(CONFIG.SILVESTER) $('#silvester').hidden=false;
+renderMenu(); watchChips(); updateStatus(); updateBadges();
+setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
-<p style="text-align:center;padding:20px;">
-  <a href="impressum-omakase.html" style="color:#c9a45c;">Impressum</a>
-</p>
 </body>
 </html>
