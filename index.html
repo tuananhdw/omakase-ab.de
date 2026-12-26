@@ -63,12 +63,8 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 .status.closed .dot{background:var(--red2)}
 
 /* abholer-rabatt */
-.abhol{display:block;background:#0d0b09;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
-.abhol .in{display:block;position:relative;max-width:1100px;margin:0 auto;overflow:hidden}
-.abhol img{position:absolute;left:0;top:0;width:54%;height:100%;object-fit:cover;object-position:35% 55%;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
-.abhol .tx{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-left:46%;min-height:clamp(132px,20vw,220px);padding:14px 10px;text-align:center;line-height:1.1}
-.abhol b{font:700 clamp(54px,9vw,96px)/1 var(--serif);color:var(--gold2);font-variant-numeric:lining-nums}
-.abhol strong{margin-top:6px;font-size:clamp(16px,2.8vw,30px);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.abhol{display:block;background:#000;border-bottom:1px solid var(--line)}
+.abhol img{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .abhol:focus-visible{outline-offset:-3px}
 
 /* weihnachtspause */
@@ -232,10 +228,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 </header>
 
 <main id="home">
-<a class="abhol" id="abholBanner" href="#speisekarte"><span class="in">
-  <img src="assets/abholer-rabatt.jpg" width="600" height="412" alt="">
-  <span class="tx"><b>10%</b> <strong>Abholer Rabatt</strong></span>
-</span></a>
+<a class="abhol" id="abholBanner" href="#speisekarte"><img src="assets/abholer-rabatt.jpg" width="1080" height="720" alt="Selbstabholer: 10% Rabatt"></a>
 <div class="hero">
   <h1 class="sr">OMAKASE – Premium Steak &amp; Sushi, Aschaffenburg</h1>
   <img class="poster" src="assets/omakase-aussenansicht.jpg" width="1125" height="1049" fetchpriority="high" alt="OMAKASE Premium Steak &amp; Sushi am Floßhafen in Aschaffenburg, abends beleuchtet mit roten Lampions">
@@ -450,7 +443,7 @@ const CONFIG = {
   DELIVERY_FEE: 2,        // Liefergebühr in €
   FREE_DELIVERY_FROM: 50, // Lieferung gratis ab diesem Warenwert in € (0 = nie gratis, wenn Gebühr > 0)
   DELIVERY_PLZ: ['63739','63741'], // Innenstadt, Damm, Leider, Nilkheim, Strietwald. Leer = keine PLZ-Prüfung
-  PICKUP_DISCOUNT: 10,    // Abholer-Rabatt in % (0 = kein Rabatt, Banner wird ausgeblendet)
+  PICKUP_DISCOUNT: 10,    // Abholer-Rabatt in % (0 = kein Rabatt, Banner wird ausgeblendet). Bei anderem Wert auch das Bild assets/abholer-rabatt.jpg austauschen
   PREP_PICKUP: 25,        // Minuten Vorlaufzeit Abholung
   PREP_DELIVERY: 45,      // Minuten Vorlaufzeit Lieferung
   SILVESTER: true,        // Silvester-Banner anzeigen
@@ -732,7 +725,6 @@ function discount(mode,sub){ // Abholer-Rabatt in €, auf Cent gerundet
   return mode==='pickup' ? Math.round(sub*(CONFIG.PICKUP_DISCOUNT||0))/100 : 0;
 }
 if(CONFIG.PICKUP_DISCOUNT){
-  $('#abholBanner b').textContent=CONFIG.PICKUP_DISCOUNT+'%';
   $('#pickupPct').textContent=' −'+CONFIG.PICKUP_DISCOUNT+'%';
 }else $('#abholBanner').style.display='none';
 function updateBadges(){
