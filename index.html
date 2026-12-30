@@ -71,6 +71,9 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 .xmas{max-width:560px;margin:14px auto 0;padding:12px 16px;border:1px solid var(--gold);border-radius:8px;background:rgba(201,162,75,.12);color:var(--gold2);font-size:15px;line-height:1.45;text-align:center}
 .xmas b{color:#fff}
 .xmas small{display:block;margin-top:3px;color:var(--muted);font-size:13px}
+/* ausgebucht-banner */
+.full{background:#8c1d24;color:#fff;text-align:center;padding:14px 16px;border-bottom:1px solid var(--gold);font-size:clamp(15px,2.4vw,19px);line-height:1.45}
+.full b{color:var(--gold2)}
 /* silvester */
 .sil{background:linear-gradient(90deg,#3a0b0f,#5a1118 50%,#3a0b0f);border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);text-align:center;padding:22px 16px}
 .sil h2{color:var(--gold2);font-size:clamp(20px,3.4vw,30px);letter-spacing:.12em;text-transform:uppercase}
@@ -228,6 +231,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 </header>
 
 <main id="home">
+<div class="full" id="silvesterFull" role="status" hidden><b><span id="silvesterDay">Morgen</span>, Silvester (31.12.), sind leider keine Plätze mehr frei.</b> Wir bitten um Ihr Verständnis.</div>
 <a class="abhol" id="abholBanner" href="#speisekarte"><img src="assets/abholer-rabatt.jpg" width="1080" height="720" alt="Selbstabholer: 10% Rabatt"></a>
 <div class="hero">
   <h1 class="sr">OMAKASE – Premium Steak &amp; Sushi, Aschaffenburg</h1>
@@ -332,7 +336,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
         <table class="hours">
           <tr><td>Mo, Mi – So</td><td>11:30 – 23:00 Uhr</td></tr>
           <tr><td>Dienstag</td><td style="color:var(--red2)">Ruhetag</td></tr>
-          <tr><td>Lieferung</td><td>bis 22:30 Uhr</td></tr>
+          <tr><td>Lieferung</td><td>bis 22:39 Uhr</td></tr>
           <tr><td>Mittagstisch</td><td>Mo, Mi – Fr · 12 – 15 Uhr</td></tr>
         </table>
         <p id="xmasNote" style="color:var(--gold);font-size:13px;margin-top:8px">Weihnachtspause: 23., 24. &amp; 25.12. geschlossen · ab 26.12. wieder geöffnet. Di, 22.12. ausnahmsweise geöffnet.</p>
@@ -652,7 +656,7 @@ const SPECIAL_CLOSED = ['2026-12-23','2026-12-24','2026-12-25'];       // Weihna
 function isoDow(iso){ return new Date(iso+'T12:00:00Z').getUTCDay(); }
 function isoNext(iso){ const d=new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+1); return d.toISOString().slice(0,10); }
 function dayClosed(iso){ return SPECIAL_CLOSED.includes(iso) || (isoDow(iso)===2 && !SPECIAL_OPEN.includes(iso)); }
-const OPEN=11*60+30, CLOSE=23*60, LAST=22*60+30;
+const OPEN=11*60+30, CLOSE=23*60, LAST=22*60+30, LAST_DELIVERY=22*60+39;
 const hhmm = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function isOpen(){ const n=berlin(); return !dayClosed(n.date) && n.min>=OPEN && n.min<CLOSE; }
 function lunchOK(){ const n=berlin(); return !SPECIAL_CLOSED.includes(n.date) && [1,3,4,5].includes(n.dow) && n.min>=720 && n.min<900; }
@@ -780,8 +784,9 @@ function slots(mode){
   const prep = mode==='delivery'?CONFIG.PREP_DELIVERY:CONFIG.PREP_PICKUP;
   let start = Math.max(n.min+prep, 720);
   start = Math.ceil(start/15)*15;
-  const list=[]; for(let m=start;m<=LAST;m+=15) list.push(m);
-  const asap = n.min>=OPEN && n.min+prep<=LAST;
+  const last = mode==='delivery'?LAST_DELIVERY:LAST;
+  const list=[]; for(let m=start;m<=last;m+=15) list.push(m);
+  const asap = n.min>=OPEN && n.min+prep<=last;
   return {list,asap,prep};
 }
 function prepCheckout(){
@@ -1022,6 +1027,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- Start ---------- */
+(function(){ const d=berlin().date; if(d==='2026-12-30'||d==='2026-12-31'){ $('#silvesterDay').textContent = d==='2026-12-31'?'Heute':'Morgen'; $('#silvesterFull').hidden=false; } })(); // Ausgebucht-Hinweis nur 30./31.12.
 if(CONFIG.SILVESTER && Date.now()<Date.parse('2027-01-01T00:00:00+01:00')) $('#silvester').hidden=false; // Banner endet automatisch nach Silvester
 if(/^https:\/\//.test(CONFIG.GUESTPLAN_URL)){ $('#gpBtn').href=CONFIG.GUESTPLAN_URL; $('#gpBox').hidden=false; }
 renderMenu(); renderGallery(); watchChips(); updateStatus(); updateBadges(); initConsent();
