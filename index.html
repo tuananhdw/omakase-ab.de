@@ -67,6 +67,10 @@ nav.main a:hover{color:var(--gold2);opacity:1}
 .abhol img{display:block;width:100%;max-width:480px;height:auto;margin:0 auto}
 .abhol:focus-visible{outline-offset:-3px}
 
+/* neujahr-video */
+.nyvid{position:relative;background:#000;border-bottom:1px solid var(--line);text-align:center}
+.nyvid video{display:block;width:100%;max-width:405px;max-height:72vh;aspect-ratio:9/16;object-fit:contain;margin:0 auto;background:#000}
+.nyvid button{position:absolute;right:max(10px,calc(50% - 192px));bottom:12px;padding:7px 13px;border:1px solid var(--gold);border-radius:20px;background:rgba(0,0,0,.65);color:var(--gold2);font:600 13px/1 inherit;cursor:pointer}
 /* ausgebucht-banner */
 .full{background:#8c1d24;color:#fff;text-align:center;padding:14px 16px;border-bottom:1px solid var(--gold);font-size:clamp(15px,2.4vw,19px);line-height:1.45}
 .full b{color:var(--gold2)}
@@ -228,6 +232,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 
 <main id="home">
 <div class="full" id="silvesterFull" role="status" hidden><b><span id="silvesterDay">Morgen</span>, Silvester (31.12.), sind leider keine Plätze mehr frei.</b> Wir bitten um Ihr Verständnis.</div>
+<div class="nyvid"><video id="nyVideo" src="assets/neujahr-2027.mp4" poster="assets/neujahr-2027-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Neujahrsgruß 2027 von OMAKASE"></video><button type="button" id="nyAudio" aria-pressed="false">🔊 Ton an</button></div>
 <a class="abhol" id="abholBanner" href="#speisekarte"><img src="assets/abholer-rabatt.jpg" width="1080" height="720" alt="Selbstabholer: 10% Rabatt"></a>
 <div class="hero">
   <h1 class="sr">OMAKASE – Premium Steak &amp; Sushi, Aschaffenburg</h1>
@@ -1020,6 +1025,7 @@ document.addEventListener('click',e=>{
 (function(){ const d=berlin().date; if(d==='2026-12-30'||d==='2026-12-31'){ $('#silvesterDay').textContent = d==='2026-12-31'?'Heute':'Morgen'; $('#silvesterFull').hidden=false; } })(); // Ausgebucht-Hinweis nur 30./31.12.
 if(CONFIG.SILVESTER && Date.now()<Date.parse('2027-01-01T00:00:00+01:00')) $('#silvester').hidden=false; // Banner endet automatisch nach Silvester
 if(/^https:\/\//.test(CONFIG.GUESTPLAN_URL)){ $('#gpBtn').href=CONFIG.GUESTPLAN_URL; $('#gpBox').hidden=false; }
+(function(){ const v=$('#nyVideo'), b=$('#nyAudio'); if(!v||!b) return; b.onclick=()=>{ v.muted=!v.muted; b.textContent=v.muted?'🔊 Ton an':'🔇 Ton aus'; b.setAttribute('aria-pressed',String(!v.muted)); if(v.paused) v.play().catch(()=>{}); }; })();
 renderMenu(); renderGallery(); watchChips(); updateStatus(); updateBadges(); initConsent();
 setInterval(()=>{ updateStatus(); refreshAvail(); },60000);
 </script>
