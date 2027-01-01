@@ -332,7 +332,7 @@ dialog ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
           <tr><td>Mo, Mi – So</td><td>11:30 – 23:00 Uhr</td></tr>
           <tr><td>Dienstag</td><td style="color:var(--red2)">Ruhetag</td></tr>
           <tr><td>1. Januar</td><td style="color:var(--red2)">Geschlossen</td></tr>
-          <tr><td>Lieferung</td><td>bis 22:39 Uhr</td></tr>
+          <tr><td>Lieferung</td><td>bis 22:30 Uhr</td></tr>
           <tr><td>Mittagstisch</td><td>Mo, Mi – Fr · 12 – 15 Uhr</td></tr>
         </table>
         <p style="color:var(--muted);font-size:13px;margin-top:8px">Last Order 30 Minuten vor Schließzeit.</p>
@@ -650,7 +650,7 @@ function isoNext(iso){ const d=new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTC
 const CLOSED_YEARLY = ['01-01'];   // jedes Jahr geschlossen (MM-TT): Neujahr
 const isHoliday = iso => CLOSED_YEARLY.includes(iso.slice(5));
 function dayClosed(iso){ return isoDow(iso)===2 || isHoliday(iso); }
-const OPEN=11*60+30, CLOSE=23*60, LAST=22*60+30, LAST_DELIVERY=22*60+39;
+const OPEN=11*60+30, CLOSE=23*60, LAST=22*60+30, LAST_DELIVERY=22*60+30;
 const hhmm = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function isOpen(){ const n=berlin(); return !dayClosed(n.date) && n.min>=OPEN && n.min<CLOSE; }
 function lunchOK(){ const n=berlin(); return [1,3,4,5].includes(n.dow) && n.min>=720 && n.min<900; }
